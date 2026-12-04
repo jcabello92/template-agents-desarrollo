@@ -1,0 +1,95 @@
+---
+tipo: regla
+id: 005
+nombre: commits
+version: 1.0
+---
+
+# Regla 005: Commits
+
+## 1. Propósito
+
+Que el historial de cada repositorio se pueda leer y recorrer sin abrir los cambios: qué
+se hizo, dónde, por qué y a qué trabajo corresponde. Un formato común permite además
+saber, a partir de los commits, qué tipo de versión corresponde publicar.
+
+## 2. Regla
+
+- Todo mensaje de commit debe seguir el formato de Conventional Commits: `tipo(alcance): descripción`.
+- El título no debe superar los 72 caracteres, va en imperativo y sin punto final.
+- Si el commit necesita explicación, el cuerpo va separado del título por una línea en blanco y explica por qué se hizo el cambio.
+- Cada commit debe contener un solo cambio lógico. En el flujo 001, lo habitual es un commit por paso del plan.
+- Si el commit corresponde a una bitácora, debe llevar al final la línea `Bitácora: <id de la bitácora>`.
+- El idioma de la descripción sigue la regla 001: la convención del repositorio, o la que indique el humano.
+- Nunca debe incluir credenciales, tokens, claves ni archivos con secretos.
+- El agente no debe hacer push sin la aprobación del humano.
+
+## 3. Detalle
+
+### Tipos
+
+| Tipo | Cuándo se usa |
+|---|---|
+| `feat` | Agrega una funcionalidad o un elemento nuevo (en el marco: una regla, flujo, perfil o plantilla) |
+| `fix` | Corrige un error o un comportamiento incorrecto |
+| `docs` | Solo documentación: aclaraciones, redacción, README |
+| `refactor` | Cambia la estructura del código sin cambiar su comportamiento |
+| `test` | Agrega o corrige pruebas |
+| `perf` | Mejora el rendimiento |
+| `build` | Cambia dependencias, la compilación o las imágenes de contenedor |
+| `ci` | Cambia la integración o el despliegue continuo |
+| `chore` | Mantenimiento que no encaja en los anteriores (configuración, versión, limpieza) |
+
+### Alcance
+
+Es opcional e indica la parte afectada. En un componente, el módulo o área del código
+(`auth`, `pagos`, `api`). En el marco, el tipo de documento (`regla`, `flujo`, `perfil`,
+`plantilla`, `arquitectura`, `readme`).
+
+### Cambios que rompen la compatibilidad
+
+Se marcan con `!` después del tipo o alcance (`feat(api)!: …`) y se explican en el cuerpo
+con una línea `BREAKING CHANGE: <qué se rompe y cómo adaptarse>`.
+
+### Formato completo
+
+```
+tipo(alcance): descripción en imperativo
+
+Por qué se hizo el cambio, en líneas de hasta 72 caracteres.
+
+BREAKING CHANGE: <solo si rompe la compatibilidad>
+Bitácora: <YYYYMMDD-HHMMSS-tema>
+```
+
+### Versiones
+
+Un commit o un push no cambian la versión. La versión cambia cuando el humano decide
+publicar, y el incremento lo determina el commit de mayor impacto desde la versión
+anterior:
+
+| Si entre los commits hay… | Incremento |
+|---|---|
+| Al menos uno con `!` o `BREAKING CHANGE` | MAYOR |
+| Al menos un `feat` | MENOR |
+| Solo otros tipos | PARCHE |
+
+## 4. Ejemplos
+
+| Correcto | Incorrecto |
+|---|---|
+| `feat(auth): agrega inicio de sesión con Google` | `cambios varios` |
+| `fix(pagos): corrige redondeo en el total con descuento` | `fix: arreglé el bug.` (pasado, punto final, sin decir qué) |
+| `feat(api)!: cambia el formato de fechas a ISO 8601` con `BREAKING CHANGE` en el cuerpo | Un cambio que rompe compatibilidad sin `!` |
+| Un commit por paso del plan | Un solo commit con todos los pasos de la bitácora |
+
+## 5. Excepciones
+
+- Si el repositorio ya tiene una convención de commits distinta, se sigue la del repositorio y se informa al humano.
+- Los commits que genera una herramienta automáticamente (por ejemplo, un merge) conservan su mensaje por defecto.
+
+## 6. Referencias
+
+- [Regla 001: Idioma](001-idioma.md)
+- [Flujo 001: Requerimiento a implementación](../003-flujos/001-requerimiento-a-implementacion.md)
+- [Especificación de Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/)

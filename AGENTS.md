@@ -1,0 +1,94 @@
+# Instrucciones para agentes
+
+Este ecosistema se desarrolla con agentes de IA siguiendo un marco documentado en la
+carpeta `agents/`. Un ecosistema es un conjunto de componentes (aplicaciones, servicios e
+infraestructura), cada uno en su propio repositorio; un proyecto individual es un
+ecosistema de un solo componente. Este archivo es el punto de entrada: indica qué leer y
+en qué orden.
+
+Todas las rutas de este archivo son relativas a la raíz del ecosistema, que es también
+donde se abre la sesión del agente.
+
+## Al iniciar cada sesión
+
+Antes de cualquier tarea, en este orden:
+
+1. **Leer las reglas** de `agents/marco/002-reglas/`. Son cortas y aplican siempre.
+2. **Leer el índice de extensiones** `agents/proyecto/006-extensiones/000-indice.md`. Lo que esté registrado ahí agrega o reemplaza partes del marco.
+3. **Leer el índice de arquitectura** `agents/proyecto/001-arquitectura/000-indice.md`, para saber qué componentes existen y dónde está cada uno.
+4. **Buscar trabajo pendiente**, en este orden:
+   1. Bitácoras en `agents/proyecto/004-bitacoras/` con estado `planificada`, `en-ejecucion`, `bloqueada` o `en-verificacion`: trabajo empezado.
+   2. Requerimientos en `agents/proyecto/003-requerimientos/` con estado `revisado`: listos para planificar.
+   3. Requerimientos con estado `pendiente`: nuevos, por revisar.
+   4. Requerimientos con estado `observado`: esperan respuestas del humano.
+
+   Los requerimientos `planificado` no se listan: su avance se sigue en su bitácora.
+   Presentar el resumen al humano y preguntar con qué continuar antes de empezar algo nuevo.
+5. **Identificar el flujo** que corresponde a la tarea (ver "Flujos") y asumir el perfil de la etapa en que se está.
+
+Para buscar el estado sin abrir cada archivo (cada resultado muestra el archivo y su estado):
+
+Bash:
+
+```bash
+grep -HE "^estado: (planificada|en-ejecucion|bloqueada|en-verificacion)" agents/proyecto/004-bitacoras/*.md
+grep -HE "^estado: (revisado|pendiente|observado)" agents/proyecto/003-requerimientos/*.md
+```
+
+PowerShell:
+
+```powershell
+Select-String -Path agents/proyecto/004-bitacoras/*.md -Pattern '^estado: (planificada|en-ejecucion|bloqueada|en-verificacion)' | Select-Object Path, Line
+Select-String -Path agents/proyecto/003-requerimientos/*.md -Pattern '^estado: (revisado|pendiente|observado)' | Select-Object Path, Line
+```
+
+## Mapa
+
+```
+agents/
+  marco/                     Genérico entre ecosistemas. No se modifica desde un ecosistema.
+    001-plantillas/          Plantilla de cada tipo de documento.
+    002-reglas/              Normas que todo agente cumple siempre.
+    003-flujos/              Procesos paso a paso.
+    004-perfiles/            Roles que asume un agente en cada etapa de un flujo.
+  proyecto/                  Lo propio de este ecosistema.
+    001-arquitectura/        Componentes del ecosistema y cómo se relacionan.
+      001-aplicaciones/      Lo que usa una persona: web, mobile, desktop.
+      002-servicios/         Backend: APIs, microservicios, workers.
+      003-infraestructura/   Bases de datos, caché, almacenamiento, proxy.
+    002-decisiones/          Decisiones relevantes y su porqué.
+    003-requerimientos/      Lo que el humano pide.
+    004-bitacoras/           El registro de cómo se ejecuta cada trabajo.
+    005-interfaces/          Contratos entre componentes y con terceros.
+      001-propias/           Lo que ofrece un componente del ecosistema.
+      002-terceros/          Lo que el ecosistema usa de afuera.
+    006-extensiones/         Lo que este ecosistema agrega o reemplaza del marco.
+```
+
+El código de cada componente está en su propio repositorio, en la carpeta que indica su
+documento de arquitectura.
+
+## Flujos
+
+| Flujo | Cuándo se usa |
+|---|---|
+| [001: Requerimiento a implementación](agents/marco/003-flujos/001-requerimiento-a-implementacion.md) | Hay un requerimiento en `agents/proyecto/003-requerimientos/` por implementar |
+
+Si la tarea no corresponde a ningún flujo, decirlo y preguntar al humano cómo proceder.
+No inventar un flujo.
+
+## Perfiles
+
+| Perfil | Etapa del flujo 001 |
+|---|---|
+| [Analista](agents/marco/004-perfiles/001-analista.md) | 2. Revisión |
+| [Planificador](agents/marco/004-perfiles/002-planificador.md) | 3. Planificación |
+| [Implementador](agents/marco/004-perfiles/003-implementador.md) | 4. Ejecución |
+| [Verificador](agents/marco/004-perfiles/004-verificador.md) | 5. Verificación y 6. Cierre |
+
+## Principios
+
+- **Documentar en el momento**, no al final: una sesión puede cortarse en cualquier momento.
+- **El estado vive en el encabezado** de cada documento (campo `estado:`).
+- **Ante la duda, preguntar** al humano en vez de suponer.
+- **No modificar `agents/marco/`** desde un ecosistema: usar extensiones.
