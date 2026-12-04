@@ -2,7 +2,7 @@
 tipo: flujo
 id: 001
 nombre: requerimiento-a-implementacion
-version: 1.6
+version: 1.7
 ---
 
 # Flujo: Requerimiento a implementación
@@ -131,7 +131,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
   2. Crear la rama de trabajo en cada componente afectado y registrarla en "Ramas y PR" (regla 006).
   3. Ejecutar los pasos del plan en orden, con commits en esa rama.
   4. Al terminar cada paso, registrar el avance y actualizar el "Punto de retoma".
-  5. Cuando se tome una decisión relevante, crear la decisión en `proyecto/002-decisiones/` en ese momento y enlazarla desde la bitácora. Si la decisión requiere aprobación del humano (ver la plantilla de decisión), queda `propuesta` y la bitácora pasa a `bloqueada` hasta que el humano la apruebe.
+  5. Cuando se tome una decisión relevante, crear la decisión en `proyecto/002-decisiones/` en ese momento y enlazarla desde la bitácora. Si la decisión requiere aprobación del humano (ver la plantilla de decisión), queda `propuesta` y la bitácora pasa a `bloqueada` hasta que el humano responda. Si la aprueba, pasa a `aceptada`; si la rechaza, pasa a `rechazada` (ver la sección 9).
   6. Cuando cambie un contrato, actualizar `proyecto/005-interfaces/` en ese momento.
   7. Cuando cambie un componente (tecnología, ejecución, relaciones, configuración) o se cree uno nuevo, actualizar `proyecto/001-arquitectura/` y su índice en ese momento.
   8. Si el plan resulta inviable, registrar el motivo y volver a la etapa 3.
@@ -187,6 +187,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 |---|---|---|
 | Se necesita una respuesta o acción del humano durante la ejecución | Registrar en la bitácora qué se necesita y por qué | Bitácora `bloqueada` |
 | Una decisión requiere aprobación del humano | Registrarla como `propuesta`, anotar en "Bloqueos" qué se necesita y esperar. Al aprobarse, pasa a `aceptada` | Bitácora `bloqueada`, luego `en-ejecucion` |
+| El humano rechaza una decisión `propuesta` | Marcarla como `rechazada`, con el motivo en su historial, y registrar la respuesta en "Bloqueos". Seguir con otra alternativa; si ninguna cabe en el plan, registrar el motivo y volver a la etapa 3 | Bitácora `en-ejecucion`, o `planificada` (con plan nuevo) |
 | El plan resulta inviable durante la ejecución | Registrar el motivo y volver a la etapa 3 | Bitácora `planificada` (con plan nuevo) |
 | Un criterio de aceptación falla | Registrar qué falla y volver a la etapa 4 | Bitácora `en-ejecucion` |
 | La revisión de un PR pide cambios | Registrar los comentarios y volver a la etapa 4; los cambios se commitean en la misma rama | Bitácora `en-ejecucion` |

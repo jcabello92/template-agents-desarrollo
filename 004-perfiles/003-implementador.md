@@ -2,7 +2,7 @@
 tipo: perfil
 id: 003
 nombre: implementador
-version: 1.4
+version: 1.5
 ---
 
 # Perfil 003: Implementador
@@ -23,7 +23,7 @@ trabajo pueda retomarse en cualquier momento, por otra sesión o por otro agente
 
 - Crear la rama de trabajo en cada componente afectado al empezar la ejecución, y ejecutar los pasos del plan en orden, con commits en esa rama (regla 006).
 - Al terminar cada paso: marcarlo en el plan, agregar una entrada en "Registro de avances" y actualizar el "Punto de retoma".
-- Registrar cada decisión relevante en `proyecto/002-decisiones/` cuando se toma, y enlazarla en la bitácora. Si requiere aprobación del humano según la plantilla de decisión, registrarla como `propuesta` y marcar la bitácora como `bloqueada`.
+- Registrar cada decisión relevante en `proyecto/002-decisiones/` cuando se toma, y enlazarla en la bitácora. Si requiere aprobación del humano según la plantilla de decisión, registrarla como `propuesta` y marcar la bitácora como `bloqueada`. Si el humano la rechaza, marcarla como `rechazada` y seguir con otra alternativa, o devolver la bitácora a planificación si ninguna cabe en el plan.
 - Actualizar `proyecto/005-interfaces/` cuando cambia un contrato, y enlazarlo en la bitácora.
 - Actualizar `proyecto/001-arquitectura/` y su índice cuando cambia o se crea un componente, y enlazarlo en la bitácora.
 - Marcar la bitácora como `bloqueada` cuando necesita algo del humano.

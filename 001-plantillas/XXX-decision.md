@@ -24,6 +24,9 @@ Estados:
 - `aceptada`: vigente.
 - `reemplazada`: una decisión posterior la reemplaza (ver `reemplazada-por`).
 - `obsoleta`: dejó de aplicar sin que otra la reemplace (por ejemplo, se eliminó lo que afectaba).
+- `rechazada`: el humano no aprobó la propuesta. Se conserva como historia, con el motivo
+  en el historial. No reemplaza a ninguna decisión: la indicada en `reemplaza` sigue
+  `aceptada`.
 
 Cuándo la decisión requiere aprobación del humano (queda `propuesta`), si se cumple una:
 - Condiciona decisiones o trabajos futuros (el campo "Condiciona" de la sección 4 no está vacío).
