@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.2
+version: 1.3
 ---
 
 # Regla 005: Commits
@@ -18,7 +18,7 @@ saber, a partir de los commits, qué tipo de versión corresponde publicar.
 - Todo mensaje de commit debe seguir el formato de Conventional Commits: `tipo(alcance): descripción`.
 - El título no debe superar los 72 caracteres, va en imperativo y sin punto final.
 - Si el commit necesita explicación, el cuerpo va separado del título por una línea en blanco y explica por qué se hizo el cambio.
-- Cada commit debe contener un solo cambio lógico. En el flujo 001, lo habitual es un commit por paso del plan.
+- Cada commit debe contener un solo cambio lógico. En los flujos 001 y 002, lo habitual es un commit por paso del plan.
 - Si el commit corresponde a una bitácora, debe llevar al final la línea `Bitácora: <id de la bitácora>`.
 - El idioma de la descripción sigue la regla 001: la convención del repositorio, o la que indique el humano.
 - Nunca debe incluir credenciales, tokens, claves ni archivos con secretos.
@@ -93,7 +93,7 @@ anterior:
 Cuando el humano decide publicar:
 
 1. Determinar el incremento con la tabla anterior.
-2. Actualizar el archivo donde el repositorio declara su versión (en el marco, `VERSION`) y el `CHANGELOG`, si el repositorio tiene uno, en un commit `chore: publica la versión X.Y.Z`.
+2. Actualizar el archivo donde el repositorio declara su versión (en el marco, `VERSION`) y el `CHANGELOG`, si el repositorio tiene uno (la sección "Sin publicar" pasa a llevar el número de la versión), en un commit `chore: publica la versión X.Y.Z`.
 3. Crear un tag anotado sobre ese commit, con un resumen de la versión como mensaje:
 
    ```
@@ -125,4 +125,5 @@ publicado no se mueve ni se borra: si la versión tiene un error, se publica otr
 
 - [Regla 001: Idioma](001-idioma.md)
 - [Flujo 001: Requerimiento a implementación](../003-flujos/001-requerimiento-a-implementacion.md)
+- [Flujo 002: Cambio menor](../003-flujos/002-cambio-menor.md)
 - [Especificación de Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/)

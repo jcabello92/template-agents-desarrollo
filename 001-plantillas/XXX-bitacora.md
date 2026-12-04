@@ -2,6 +2,7 @@
 tipo: bitacora
 id: <YYYYMMDD-HHMMSS>
 nombre: <tema>
+flujo: <001 | 002>
 estado: planificada
 ---
 
@@ -10,7 +11,8 @@ estado: planificada
 <!--
 Plantilla de bitácora. La crea y la mantiene el agente.
 - Nombre del archivo: <YYYYMMDD-HHMMSS>-<tema>.md, con la hora en UTC obtenida del sistema.
-- Estados válidos: ver marco/003-flujos/001-requerimiento-a-implementacion.md, sección 5.
+- Campo `flujo:` el flujo que sigue la bitácora: 001 (requerimiento a implementación) o 002 (cambio menor). Indica cómo retomarla.
+- Estados válidos: ver la sección 5 del flujo indicado en `flujo:`, en marco/003-flujos/.
 - El campo `estado:` del encabezado se actualiza en cada cambio de estado.
 - Reemplaza todo lo que esté entre < >.
 - Borra estos comentarios de guía al terminar.
@@ -19,9 +21,14 @@ Plantilla de bitácora. La crea y la mantiene el agente.
 
 ## 1. Origen
 
-<!-- Link relativo a lo que originó esta bitácora. Obligatorio. -->
+<!--
+Lo que originó esta bitácora. Obligatorio.
+- Flujo 001: link relativo al requerimiento.
+- Flujo 002: el pedido del humano, transcrito textualmente, con su fecha (UTC).
+-->
 
 - <[Requerimiento NNN: Nombre](../003-requerimientos/NNN-nombre.md)>
+- <Pedido del humano, YYYYMMDD-HHMMSS: "texto del pedido">
 
 ## 2. Punto de retoma
 
@@ -46,12 +53,13 @@ El humano aprueba este plan antes de pasar a ejecución.
 
 - [ ] 1. [<componente>] <paso>
 
-**Aprobación del plan:** <pendiente / aprobado el YYYYMMDD-HHMMSS>
+**Aprobación del plan:** <pendiente / aprobado el YYYYMMDD-HHMMSS / aprobado en el pedido (solo flujo 002)>
 
 ## 4. Criterios de aceptación
 
 <!--
-Derivados del "Resultado esperado" del origen. Incluye la documentación del producto
+Derivados del "Resultado esperado" del requerimiento (flujo 001) o del pedido del humano
+(flujo 002). Incluye la documentación del producto
 que deba actualizarse. Las columnas "Cumple" y "Evidencia" se completan en la verificación.
 -->
 

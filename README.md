@@ -158,6 +158,16 @@ El ciclo normal es el del [flujo 001](003-flujos/001-requerimiento-a-implementac
 3. El agente crea una bitácora con el plan. Revísalo y apruébalo.
 4. El agente implementa, verifica y te presenta el resultado para tu aceptación.
 
+Para un cambio pequeño y acotado (corregir un error puntual, cambiar un texto, agregar
+una prueba) está el [flujo 002](003-flujos/002-cambio-menor.md): se lo pides al agente
+directamente, sin escribir un requerimiento.
+
+1. El agente confirma que cumple las condiciones de cambio menor. Si no las cumple, te
+   propone el flujo 001.
+2. Crea una bitácora con un plan corto. Apruébalo, o di en el pedido que avance sin
+   revisión ("hazlo directamente").
+3. Implementa, verifica y te presenta el resultado para tu aceptación.
+
 En cualquier momento puedes iniciar una sesión nueva, o cambiar de agente: lo primero
 que hace es buscar las bitácoras pendientes y retomar desde su "Punto de retoma".
 

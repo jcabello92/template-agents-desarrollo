@@ -14,6 +14,21 @@ El incremento de cada versión se determina a partir de los tipos de commit, seg
 
 Al actualizar un ecosistema, revisa las entradas posteriores a la versión que tenía.
 
+Los cambios que todavía no forman parte de una versión publicada se registran en la
+sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
+
+## Sin publicar
+
+- Flujo 002: cambio menor. Es un camino liviano para cambios pequeños y acotados que el humano pide directamente, sin requerimiento ni revisión. Define seis condiciones que deben cumplirse todas; si alguna falla, corresponde el flujo 001.
+- Plantilla de bitácora: nuevo campo `flujo:` en el encabezado (`001` o `002`), que indica cómo retomarla. "Origen" admite el pedido del humano transcrito, y la aprobación del plan admite `aprobado en el pedido` (solo flujo 002).
+- Flujo 001 (1.1): remite al flujo 002 para los cambios menores, y la bitácora se crea con `flujo: 001`.
+- Perfiles planificador, implementador y verificador (1.1): participan en el flujo 002.
+- Regla 005 (1.3): el commit por paso del plan aplica también al flujo 002, y al publicar, la sección "Sin publicar" del CHANGELOG pasa a la versión nueva.
+- `AGENTS.md` y README: incluyen el flujo 002. Ante la duda entre los dos flujos, se usa el 001.
+
+Al actualizar, agrega `flujo: 001` al encabezado de las bitácoras existentes que no estén
+`finalizada` ni `cancelada`. Las que no tienen el campo se consideran del flujo 001.
+
 ## 1.0.0
 
 **Cambio MAYOR:** el marco se instala como submódulo y la documentación del ecosistema se

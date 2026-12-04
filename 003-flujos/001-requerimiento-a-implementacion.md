@@ -2,7 +2,7 @@
 tipo: flujo
 id: 001
 nombre: requerimiento-a-implementacion
-version: 1.0
+version: 1.1
 ---
 
 # Flujo: Requerimiento a implementación
@@ -16,7 +16,7 @@ trabajo en el punto exacto donde quedó.
 ## 2. Cuándo aplica
 
 - **Se inicia cuando:** existe un requerimiento en estado `pendiente` en `proyecto/003-requerimientos/`.
-- **No aplica cuando:** la tarea no nace de un requerimiento (por ejemplo, un procedimiento operativo). En ese caso corresponde otro flujo.
+- **No aplica cuando:** la tarea no nace de un requerimiento. Si es un cambio pequeño y acotado pedido directamente por el humano, corresponde el [flujo 002](002-cambio-menor.md); en otros casos (por ejemplo, un procedimiento operativo), otro flujo.
 
 ## 3. Participantes
 
@@ -111,7 +111,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 - **Perfil:** `planificador`.
 - **Entrada:** requerimiento `revisado`.
 - **Pasos:**
-  1. Crear la bitácora a partir de `XXX-bitacora.md`, con el nombre `YYYYMMDD-HHMMSS-<tema>.md`.
+  1. Crear la bitácora a partir de `XXX-bitacora.md`, con el nombre `YYYYMMDD-HHMMSS-<tema>.md` y `flujo: 001` en el encabezado.
   2. Completar la sección "Origen" con un link relativo al requerimiento, agregar en la sección "Bitácoras" del requerimiento un link de vuelta a la bitácora y marcar el requerimiento como `planificado`.
   3. Escribir el plan como pasos concretos y verificables, indicando en cada paso el componente en que se ejecuta.
   4. Escribir los criterios de aceptación. Incluir la documentación del producto que deba actualizarse (README, documentación de API, etc.).
@@ -198,6 +198,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 ## 10. Referencias
 
 - [Plantilla de requerimiento](../001-plantillas/XXX-requerimiento.md)
+- [Flujo 002: Cambio menor](002-cambio-menor.md)
 - [Plantilla de bitácora](../001-plantillas/XXX-bitacora.md)
 - [Plantilla de decisión](../001-plantillas/XXX-decision.md)
 - [Plantilla de interfaz propia](../001-plantillas/XXX-interfaz-propia.md)

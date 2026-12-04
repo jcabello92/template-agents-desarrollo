@@ -23,7 +23,7 @@ Antes de cualquier tarea, en este orden:
 2. **Leer el índice de extensiones** `agents/proyecto/006-extensiones/000-indice.md`. Lo que esté registrado ahí agrega o reemplaza partes del marco.
 3. **Leer el índice de arquitectura** `agents/proyecto/001-arquitectura/000-indice.md`, para saber qué componentes existen y dónde está cada uno.
 4. **Buscar trabajo pendiente**, en este orden:
-   1. Bitácoras en `agents/proyecto/004-bitacoras/` con estado `planificada`, `en-ejecucion`, `bloqueada` o `en-verificacion`: trabajo empezado.
+   1. Bitácoras en `agents/proyecto/004-bitacoras/` con estado `planificada`, `en-ejecucion`, `bloqueada` o `en-verificacion`: trabajo empezado. El campo `flujo:` de cada una indica qué flujo seguir al retomarla.
    2. Requerimientos en `agents/proyecto/003-requerimientos/` con estado `revisado`: listos para planificar.
    3. Requerimientos con estado `pendiente`: nuevos, por revisar.
    4. Requerimientos con estado `observado`: esperan respuestas del humano.
@@ -87,18 +87,21 @@ código en el repositorio de su componente (ver la regla 005).
 | Flujo | Cuándo se usa |
 |---|---|
 | [001: Requerimiento a implementación](003-flujos/001-requerimiento-a-implementacion.md) | Hay un requerimiento en `agents/proyecto/003-requerimientos/` por implementar |
+| [002: Cambio menor](003-flujos/002-cambio-menor.md) | El humano pide directamente un cambio pequeño y acotado que cumple todas las condiciones de cambio menor del flujo |
+
+Ante la duda entre los dos, se usa el flujo 001.
 
 Si la tarea no corresponde a ningún flujo, decirlo y preguntar al humano cómo proceder.
 No inventar un flujo.
 
 ## Perfiles
 
-| Perfil | Etapa del flujo 001 |
-|---|---|
-| [Analista](004-perfiles/001-analista.md) | 2. Revisión |
-| [Planificador](004-perfiles/002-planificador.md) | 3. Planificación |
-| [Implementador](004-perfiles/003-implementador.md) | 4. Ejecución |
-| [Verificador](004-perfiles/004-verificador.md) | 5. Verificación y 6. Cierre |
+| Perfil | Etapa del flujo 001 | Etapa del flujo 002 |
+|---|---|---|
+| [Analista](004-perfiles/001-analista.md) | 2. Revisión | — |
+| [Planificador](004-perfiles/002-planificador.md) | 3. Planificación | 1. Registro |
+| [Implementador](004-perfiles/003-implementador.md) | 4. Ejecución | 2. Ejecución |
+| [Verificador](004-perfiles/004-verificador.md) | 5. Verificación y 6. Cierre | 3. Verificación y cierre |
 
 ## Principios
 

@@ -2,7 +2,7 @@
 tipo: perfil
 id: 004
 nombre: verificador
-version: 1.0
+version: 1.1
 ---
 
 # Perfil 004: Verificador
@@ -14,7 +14,8 @@ documentado. Actúa con independencia del implementador: su trabajo es encontrar
 falta, no confirmar que todo está bien.
 
 En lo posible, este perfil se ejecuta en una sesión distinta de la que implementó, para
-que la verificación no herede los supuestos de la implementación.
+que la verificación no herede los supuestos de la implementación. En el flujo 002 puede
+ejecutarse en la misma sesión.
 
 ## 2. Participa en
 
@@ -22,6 +23,7 @@ que la verificación no herede los supuestos de la implementación.
 |---|---|
 | [Flujo 001: Requerimiento a implementación](../003-flujos/001-requerimiento-a-implementacion.md) | 5. Verificación |
 | [Flujo 001: Requerimiento a implementación](../003-flujos/001-requerimiento-a-implementacion.md) | 6. Cierre |
+| [Flujo 002: Cambio menor](../003-flujos/002-cambio-menor.md) | 3. Verificación y cierre |
 
 ## 3. Responsabilidades
 
@@ -40,7 +42,7 @@ que la verificación no herede los supuestos de la implementación.
 ## 5. Lee
 
 - La bitácora completa: plan, criterios, avances, decisiones, arquitectura e interfaces.
-- El requerimiento de origen, en especial el "Resultado esperado".
+- El origen de la bitácora: el "Resultado esperado" del requerimiento (flujo 001) o el pedido transcrito en "Origen" (flujo 002).
 - El código implementado.
 
 ## 6. Escribe
@@ -53,13 +55,14 @@ que la verificación no herede los supuestos de la implementación.
 ## 7. Criterios de calidad
 
 - Cada criterio tiene evidencia concreta: una prueba, un archivo o un resultado.
-- Lo implementado se comparó también contra el "Resultado esperado" del requerimiento, no solo contra los criterios.
+- Lo implementado se comparó también contra el origen (el "Resultado esperado" del requerimiento o el pedido), no solo contra los criterios.
+- En el flujo 002, se confirmó que no se tocaron interfaces, arquitectura ni decisiones.
 - El checklist de consistencia está completo.
 
 ## 8. Cuándo detenerse y preguntar
 
 - Cuando un criterio no se puede verificar con los medios disponibles.
-- Cuando el resultado cumple los criterios pero no parece cumplir lo que pide el requerimiento.
+- Cuando el resultado cumple los criterios pero no parece cumplir lo que pide el origen.
 
 ## 9. Referencias
 

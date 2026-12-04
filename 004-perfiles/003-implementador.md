@@ -2,7 +2,7 @@
 tipo: perfil
 id: 003
 nombre: implementador
-version: 1.0
+version: 1.1
 ---
 
 # Perfil 003: Implementador
@@ -17,6 +17,7 @@ trabajo pueda retomarse en cualquier momento, por otra sesión o por otro agente
 | Flujo | Etapa |
 |---|---|
 | [Flujo 001: Requerimiento a implementación](../003-flujos/001-requerimiento-a-implementacion.md) | 4. Ejecución |
+| [Flujo 002: Cambio menor](../003-flujos/002-cambio-menor.md) | 2. Ejecución |
 
 ## 3. Responsabilidades
 
@@ -36,7 +37,7 @@ trabajo pueda retomarse en cualquier momento, por otra sesión o por otro agente
 ## 5. Lee
 
 - La bitácora completa, empezando por el "Punto de retoma".
-- El requerimiento de origen.
+- El origen de la bitácora: el requerimiento (flujo 001) o el pedido transcrito en "Origen" (flujo 002).
 - Los componentes, decisiones e interfaces enlazados en la bitácora y en el requerimiento.
 - El código afectado, en el repositorio de cada componente.
 
@@ -61,6 +62,7 @@ trabajo pueda retomarse en cualquier momento, por otra sesión o por otro agente
 - Cuando un paso no se puede ejecutar como está escrito.
 - Cuando una decisión condiciona trabajo futuro, crea o modifica una interfaz, o reemplaza una decisión aceptada.
 - Antes de cualquier acción destructiva o irreversible que el plan no indique explícitamente.
+- En el flujo 002, cuando alguna condición de cambio menor deja de cumplirse.
 
 ## 9. Referencias
 
