@@ -17,7 +17,7 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
-## Sin publicar
+## 1.1.0
 
 - Flujo 002: cambio menor. Es un camino liviano para cambios pequeños y acotados que el humano pide directamente, sin requerimiento ni revisión. Define seis condiciones que deben cumplirse todas; si alguna falla, corresponde el flujo 001.
 - Plantilla de bitácora: nuevo campo `flujo:` en el encabezado (`001` o `002`), que indica cómo retomarla. "Origen" admite el pedido del humano transcrito, y la aprobación del plan admite `aprobado en el pedido` (solo flujo 002).
