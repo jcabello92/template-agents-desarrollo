@@ -2,7 +2,7 @@
 tipo: regla
 id: 006
 nombre: ramas-y-pr
-version: 1.4
+version: 1.5
 ---
 
 # Regla 006: Ramas y PR
@@ -19,7 +19,7 @@ repositorios: esta regla define cómo coordinarlos.
 - En el repositorio de un componente, el agente no debe commitear directamente en la rama principal: cada bitácora trabaja en su propia rama.
 - La rama se llama `bitacora/<YYYYMMDD-HHMMSS-tema>`, con el nombre del archivo de la bitácora sin `.md`, y debe partir de la rama principal actualizada del componente, salvo cuando continúa una bitácora cancelada (ver más abajo).
 - Si la bitácora afecta a varios componentes, la rama debe tener el mismo nombre en todos.
-- Una rama pertenece a una sola bitácora. Si una bitácora nueva continúa el trabajo de otra que se canceló (por ejemplo, al pasar del flujo 002 al 001), crea su propia rama a partir de la anterior, y la rama y el PR anteriores se cierran sin merge, con la aprobación del humano.
+- Una rama pertenece a una sola bitácora. Si una bitácora nueva continúa el trabajo de otra que se canceló (por ejemplo, al pasar del flujo 002 al 001), crea su propia rama a partir de la anterior. Al cancelar la bitácora anterior, su PR se cierra sin merge, pero su rama se conserva hasta que la nueva bitácora crea la suya a partir de ella; recién entonces se borra, con la aprobación del humano.
 - Al terminar la ejecución, se debe abrir un PR por cada repositorio afectado, con link a la bitácora. Subir la rama y abrir el PR requieren la aprobación del humano (regla 005).
 - El agente no debe hacer el merge de un PR, salvo que el humano se lo pida expresamente para ese PR.
 - Si hay varios PR, el orden de merge debe respetar las dependencias: primero el componente que ofrece un contrato, después los que lo consumen.
@@ -48,13 +48,13 @@ obligaría a cambiar de rama en cada paso. Por eso:
 - Lo que se registra después del merge (el estado `mergeado` del PR y la bitácora `finalizada`) ya no puede viajar en la rama: se commitea en la rama principal. Lo mismo vale si el humano indica cerrar la bitácora sin merge.
 - Los cambios de `agents/proyecto/` que no corresponden a esa bitácora (por ejemplo, otro requerimiento) se siguen commiteando en la rama principal.
 - Al retomar, si existe la rama `bitacora/<YYYYMMDD-HHMMSS-tema>` de una bitácora pendiente, el estado actualizado está en esa rama: el agente la abre antes de leer el "Punto de retoma".
-- Si la bitácora se cancela, el agente commitea en la rama principal la bitácora con estado `cancelada` y el motivo, para que no quede como pendiente. La rama y el PR se cierran sin merge, con la aprobación del humano.
+- Si la bitácora se cancela, el agente commitea en la rama principal la bitácora con estado `cancelada` y el motivo, para que no quede como pendiente. El PR se cierra sin merge y la rama se borra, con la aprobación del humano, salvo que otra bitácora vaya a continuar el trabajo: en ese caso la rama se conserva hasta que la nueva bitácora crea la suya (ver la sección 2).
 
 ### Ciclo de una rama
 
 | Momento | Qué se hace | Quién |
 |---|---|---|
-| Inicio de la ejecución | Crear la rama en cada componente afectado, desde su rama principal actualizada | Agente |
+| Inicio de la ejecución | Crear la rama en cada componente afectado, desde su rama principal actualizada o, si la bitácora continúa una cancelada, desde la rama de esa bitácora | Agente |
 | Durante la ejecución | Commits en la rama, según la regla 005 | Agente |
 | Fin de la ejecución | Subir la rama y abrir el PR en cada repositorio afectado | Agente, con aprobación del humano |
 | Verificación | Verificar sobre la rama, incluido el resultado de la integración continua si existe | Agente |

@@ -19,6 +19,13 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Regla 006 (1.5) y flujo 002 (1.5): cuando una bitácora nueva continúa una cancelada, el PR anterior se cierra sin merge al cancelar, pero la rama anterior se conserva hasta que la nueva bitácora crea la suya a partir de ella. Recién entonces se borra, con la aprobación del humano. Antes, la rama podía borrarse antes de usarla. "Cerrar una rama" pasa a decir "borrar la rama", que es lo que ocurre en git.
+- Regla 006 (1.5): la tabla "Ciclo de una rama" incluye el caso de la bitácora que continúa una cancelada.
+
 ## 1.4.1
 
 Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
