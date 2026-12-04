@@ -19,6 +19,12 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación.
+
+- Regla 006 (1.10) y flujo 001 (1.8): al cancelar una bitácora en un ecosistema, sus decisiones se actualizan según su estado: las `aceptada` pasan a `obsoleta` (salvo que el humano indique conservarlas), las `propuesta` pasan a `rechazada` y las `rechazada` no cambian. Antes todas pasaban a `obsoleta`, incluso las que nunca estuvieron vigentes.
+
 ## 1.6.0
 
 - Plantilla de decisión: nuevo estado `rechazada`, para una propuesta que el humano no aprueba. Se conserva como historia, con el motivo, y no reemplaza a la decisión indicada en `reemplaza`.
