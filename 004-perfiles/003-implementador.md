@@ -2,7 +2,7 @@
 tipo: perfil
 id: 003
 nombre: implementador
-version: 1.2
+version: 1.3
 ---
 
 # Perfil 003: Implementador
@@ -63,7 +63,7 @@ trabajo pueda retomarse en cualquier momento, por otra sesión o por otro agente
 - Cuando un paso no se puede ejecutar como está escrito.
 - Cuando una decisión condiciona trabajo futuro, crea o modifica una interfaz, o reemplaza una decisión aceptada.
 - Antes de cualquier acción destructiva o irreversible que el plan no indique explícitamente.
-- Antes de subir una rama, abrir un PR o reescribir el historial de una rama ya subida.
+- Antes de subir una rama, abrir un PR o reescribir el historial de una rama ya subida o borrarla.
 - En el flujo 002, cuando alguna condición de cambio menor deja de cumplirse.
 
 ## 9. Referencias

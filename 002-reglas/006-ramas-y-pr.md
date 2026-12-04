@@ -2,7 +2,7 @@
 tipo: regla
 id: 006
 nombre: ramas-y-pr
-version: 1.1
+version: 1.2
 ---
 
 # Regla 006: Ramas y PR
@@ -23,7 +23,7 @@ repositorios: esta regla define cómo coordinarlos.
 - El agente no debe hacer el merge de un PR, salvo que el humano se lo pida expresamente para ese PR.
 - Si hay varios PR, el orden de merge debe respetar las dependencias: primero el componente que ofrece un contrato, después los que lo consumen.
 - Cada rama y cada PR deben registrarse en la sección "Ramas y PR" de la bitácora, con su estado.
-- El agente no debe reescribir el historial de una rama ya subida (`push --force`, `rebase`) sin la aprobación del humano.
+- El agente no debe reescribir el historial de una rama ya subida (`push --force`, `rebase`) ni borrarla sin la aprobación del humano.
 - La documentación de `agents/proyecto/` se commitea directamente en la rama principal del repositorio del ecosistema, sin ramas ni PR.
 - Si el repositorio de un componente ya tiene su propia convención de ramas o PR, se sigue la del repositorio y se informa al humano.
 
@@ -46,7 +46,7 @@ repositorio del ecosistema, aunque el código esté en una rama del componente.
 | Verificación | Verificar sobre la rama, incluido el resultado de la integración continua si existe | Agente |
 | Revisión del PR | Si hay comentarios que requieren cambios, la bitácora vuelve a ejecución y los cambios se commitean en la misma rama | Humano y agente |
 | Cierre | Merge de cada PR en el orden indicado en el plan | Humano, o el agente si el humano se lo pide |
-| Después del merge | Borrar la rama, salvo que el repositorio indique otra cosa | Humano o agente |
+| Después del merge | Borrar la rama, salvo que el repositorio indique otra cosa | Humano, o el agente con la aprobación del humano (borrar una rama remota es un push, regla 005) |
 
 La rama principal de cada componente está en su documento de arquitectura (sección
 "Ubicación", campo "Rama principal").

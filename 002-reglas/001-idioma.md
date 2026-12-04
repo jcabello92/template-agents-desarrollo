@@ -2,7 +2,7 @@
 tipo: regla
 id: 001
 nombre: idioma
-version: 1.0
+version: 1.1
 ---
 
 # Regla 001: Idioma
@@ -18,6 +18,7 @@ y separar ese idioma del que se usa en el código.
 - La comunicación con el humano debe ser en español.
 - El código (nombres de variables, funciones, clases, archivos de código, mensajes de commit y comentarios) debe seguir la convención de idioma que ya use el repositorio del componente.
 - Si el repositorio no tiene una convención de idioma para el código, el agente debe preguntar al humano antes de escribir código.
+- Los mensajes de commit del repositorio del ecosistema y del repositorio del marco deben escribirse en español, como su documentación, salvo que el humano indique otra cosa.
 
 ## 3. Detalle
 

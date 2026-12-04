@@ -133,7 +133,7 @@ Al resolverse, se registra la respuesta y no se borra la entrada.
 - [ ] `proyecto/005-interfaces/` refleja lo que realmente quedó implementado.
 - [ ] `proyecto/001-arquitectura/` y su índice reflejan lo que realmente quedó implementado.
 - [ ] La documentación del producto exigida en los criterios está actualizada.
-- [ ] Los PR de la sección 8 están mergeados en el orden indicado, o el humano indicó otra cosa.
+- [ ] Cada rama y cada PR están registrados en la sección 8, con el orden de merge. Que estén mergeados se comprueba después, antes de marcar la bitácora como `finalizada`.
 
 ### Resumen final
 

@@ -2,7 +2,7 @@
 tipo: regla
 id: 002
 nombre: nombres-de-archivos
-version: 1.2
+version: 1.3
 ---
 
 # Regla 002: Nombres de archivos
@@ -36,7 +36,7 @@ cualquier sistema operativo, y que el nombre indique de qué tipo es cada docume
 | Requerimiento | `proyecto/003-requerimientos/` | correlativo `NNN` | tema | `003-login-con-google.md` |
 | Bitácora | `proyecto/004-bitacoras/` | timestamp `YYYYMMDD-HHMMSS` | tema | `20261204-153012-login-con-google.md` |
 | Interfaz | `proyecto/005-interfaces/001-propias/` o `002-terceros/` | correlativo `NNN` | nombre de la interfaz | `001-api-pagos-v1.md` |
-| Extensión | `proyecto/006-extensiones/` | `EXT-NNN` | tema | `EXT-001-perfil-dba.md` |
+| Extensión | `proyecto/006-extensiones/<NNN>-<tipo>/` (por ejemplo `004-perfiles/` o `101-<tipo-nuevo>/`, ver la regla 004) | `EXT-NNN` | tema | `EXT-001-perfil-dba.md` |
 | Carpeta | cualquiera | correlativo `NNN` | contenido | `003-requerimientos` |
 
 ### Correlativo `NNN`

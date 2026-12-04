@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.6
+version: 1.7
 ---
 
 # Regla 005: Commits
@@ -79,7 +79,7 @@ La única excepción es la actualización del marco, que es mantenimiento: `chor
 
 Es opcional e indica la parte afectada. En un componente, el módulo o área del código
 (`auth`, `pagos`, `api`). En el marco, el tipo de documento (`regla`, `flujo`, `perfil`,
-`plantilla`, `arquitectura`, `readme`). En el repositorio del ecosistema, el tipo de
+`plantilla`, `proyecto-inicial`, `readme`, `changelog`). En el repositorio del ecosistema, el tipo de
 documento, según la tabla anterior.
 
 ### Cambios que rompen la compatibilidad

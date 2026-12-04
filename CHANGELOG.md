@@ -17,6 +17,16 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Plantilla de bitácora: el checklist de cierre pide que las ramas y los PR estén registrados con su orden de merge, igual que el flujo 001. Antes pedía que estuvieran mergeados, algo que en el flujo ocurre después del checklist.
+- Regla 006 (1.2) y perfil implementador (1.3): borrar una rama ya subida requiere la aprobación del humano, como todo push.
+- Regla 005 (1.7): los alcances del marco reemplazan `arquitectura`, que el marco ya no tiene, por `proyecto-inicial`, y agregan `changelog`.
+- Regla 001 (1.1): los mensajes de commit del repositorio del ecosistema y del marco van en español, salvo otra indicación del humano.
+- Regla 002 (1.3): la ubicación de las extensiones en la tabla indica la subcarpeta por tipo, como en la regla 004.
+
 ## 1.3.0
 
 - Regla 005 (1.6): define los commits del repositorio del ecosistema.
