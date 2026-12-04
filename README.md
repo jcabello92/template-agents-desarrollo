@@ -133,7 +133,8 @@ desde la raíz de su repositorio.
    permite a los agentes saber qué existe y dónde está.
 
 7. **Haz commit** en el repositorio del ecosistema: incluye `.gitmodules`, `agents/marco`
-   (el puntero del submódulo), `agents/proyecto/` y los archivos de entrada.
+   (el puntero del submódulo), `agents/proyecto/`, los archivos de entrada y el
+   `.gitignore` (salvo en un proyecto individual, si no lo modificaste).
 
 Quien clone después el ecosistema debe traer también el submódulo:
 

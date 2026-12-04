@@ -19,6 +19,13 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Regla 001 (1.2): en un proyecto individual, todos los mensajes de commit, también los de `agents/proyecto/`, siguen la convención de idioma del repositorio. Antes chocaban la norma del repositorio del ecosistema (en español) y la del componente (su convención), que en ese caso son el mismo repositorio.
+- README: el commit de la instalación incluye el `.gitignore` que crea el paso 5.
+
 ## 1.5.2
 
 Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
