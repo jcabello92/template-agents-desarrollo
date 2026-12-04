@@ -19,6 +19,13 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+- README: nueva "Instalación asistida". Un pedido listo para pegarle al agente en la raíz del ecosistema: agrega el marco como submódulo, copia el esqueleto, crea los archivos de entrada sin sobrescribir los que existan, propone el `.gitignore` y la arquitectura, hace commit sin push y deja al agente rigiéndose por `agents/marco/AGENTS.md`. La instalación de siempre pasa a llamarse "Instalación manual".
+- README: el repositorio oficial del marco es `https://github.com/jcabello92/template-agents-desarrollo.git`, y el comando de instalación lo usa en vez de `<url-de-la-plantilla>`.
+- Regla 005 (1.10): la instalación del marco se commitea como `chore(marco): instala el marco vX.Y.Z`. El README lo indica en el último paso de la instalación manual.
+- `GUIA.md`: "Antes de empezar" remite a la instalación asistida.
+
 ## 1.7.0
 
 - `GUIA.md`: nueva guía de uso para la persona que trabaja con el marco: qué pedirle al agente en cada momento, cómo escribir o dictar un requerimiento, cómo retomar el trabajo y qué te pregunta siempre el agente. El README la enlaza y la regla 002 (1.8) la suma a los nombres de la raíz del marco. La regla 005 (1.9) agrega el alcance `guia`.

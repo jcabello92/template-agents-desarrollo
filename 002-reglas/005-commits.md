@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.9
+version: 1.10
 ---
 
 # Regla 005: Commits
@@ -58,7 +58,7 @@ misma línea `Bitácora:`.
 
 Lo que se commitea en el repositorio del ecosistema es documentación, aunque cambie el
 estado de un trabajo, así que usa el tipo `docs`, con el tipo de documento como alcance.
-La única excepción son los cambios del submódulo del marco (su versión o su URL), que son mantenimiento: `chore(marco)`.
+La única excepción son la instalación del marco y los cambios de su submódulo (su versión o su URL), que son mantenimiento: `chore(marco)`.
 
 | Qué cambia | Tipo y alcance | Ejemplo |
 |---|---|---|
@@ -68,6 +68,7 @@ La única excepción son los cambios del submódulo del marco (su versión o su 
 | Componente o índice de arquitectura | `docs(arquitectura)` | `docs(arquitectura): agrega el componente api-pagos` |
 | Interfaz propia o de tercero | `docs(interfaz)` | `docs(interfaz): documenta la versión 2 de la API de pagos` |
 | Extensión o su índice | `docs(extension)` | `docs(extension): agrega el perfil dba` |
+| Instalación del marco (submódulo, `agents/proyecto/` inicial y archivos de entrada) | `chore(marco)` | `chore(marco): instala el marco v1.7.0` |
 | Puntero del submódulo `agents/marco` | `chore(marco)` | `chore(marco): actualiza el marco a v1.2.1` |
 | URL del submódulo `agents/marco` (`.gitmodules`) | `chore(marco)` | `chore(marco): actualiza la URL del marco` |
 

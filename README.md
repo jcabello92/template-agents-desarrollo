@@ -50,6 +50,49 @@ El detalle de cada carpeta está en [AGENTS.md](AGENTS.md).
 
 ## Instalación
 
+El repositorio oficial del marco es
+`https://github.com/jcabello92/template-agents-desarrollo.git` (público).
+
+Hay dos formas de instalarlo: pedírselo a un agente (instalación asistida) o hacerlo a
+mano (instalación manual). El resultado es el mismo.
+
+### Instalación asistida
+
+Abre una sesión del agente en la raíz del ecosistema (si es un proyecto individual, en la
+raíz de su repositorio) y pégale este pedido:
+
+```text
+Instala en esta carpeta el marco de desarrollo con agentes de IA del repositorio
+https://github.com/jcabello92/template-agents-desarrollo.git. Esta carpeta es la raíz de
+mi ecosistema (o de mi proyecto individual).
+
+Después de agregarlo como submódulo, sigue la sección "Instalación manual" de su
+README.md, con estas indicaciones:
+
+1. Si esta carpeta no es un repositorio git, pregúntame antes de ejecutar git init.
+2. Agrega el marco como submódulo en agents/marco/ y fíjalo en el tag vX.Y.Z más reciente.
+3. Si agents/proyecto/ no existe, créala copiando agents/marco/005-proyecto-inicial/.
+   Si ya existe, no la modifiques.
+4. Crea en la raíz los archivos de entrada AGENTS.md, CLAUDE.md y GEMINI.md, que apuntan
+   a agents/marco/AGENTS.md. Si alguno ya existe, no lo sobrescribas: agrega las líneas
+   al final y avísame si lo que ya tenía contradice el marco.
+5. Busca las carpetas de los componentes (las que tienen su propio repositorio git) y
+   propónme agregarlas al .gitignore de la raíz. En un proyecto individual no hace falta.
+6. Propónme el índice de arquitectura y un documento por componente, a partir de lo que
+   encuentres en el código. Créalos cuando te lo confirme.
+7. Haz commit según la regla 005 del marco (chore(marco): instala el marco vX.Y.Z).
+   No hagas push.
+8. Lee agents/marco/AGENTS.md y, desde ahora, rígete por él: es el punto de entrada que
+   enruta a las reglas, flujos y perfiles. Empieza por su sección "Al iniciar cada sesión".
+
+Al terminar, muéstrame un resumen de lo que hiciste y de lo que quedó pendiente.
+```
+
+En las sesiones siguientes no hace falta repetirlo: los archivos de entrada de la raíz
+llevan al agente a `agents/marco/AGENTS.md`.
+
+### Instalación manual
+
 Todos los comandos se ejecutan desde la raíz del ecosistema. Si es un proyecto individual,
 desde la raíz de su repositorio.
 
@@ -63,7 +106,7 @@ desde la raíz de su repositorio.
 2. **Agrega el marco como submódulo** en `agents/marco/`:
 
    ```bash
-   git submodule add <url-de-la-plantilla> agents/marco
+   git submodule add https://github.com/jcabello92/template-agents-desarrollo.git agents/marco
    ```
 
    Luego fíjalo en la última versión publicada (el tag `vX.Y.Z` más reciente):
@@ -135,7 +178,10 @@ desde la raíz de su repositorio.
 
 7. **Haz commit** en el repositorio del ecosistema: incluye `.gitmodules`, `agents/marco`
    (el puntero del submódulo), `agents/proyecto/`, los archivos de entrada y el
-   `.gitignore` (salvo en un proyecto individual, si no lo modificaste).
+   `.gitignore` (salvo en un proyecto individual, si no lo modificaste). El mensaje sigue
+   la regla 005: `chore(marco): instala el marco vX.Y.Z`.
+
+### Después de instalar
 
 Quien clone después el ecosistema debe traer también el submódulo:
 

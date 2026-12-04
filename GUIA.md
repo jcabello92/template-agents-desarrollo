@@ -7,6 +7,9 @@ hace falta que lo leas para usarlo.
 
 ## Antes de empezar
 
+- Si el marco todavía no está instalado, la forma más simple es pedírselo al agente: el
+  [README](README.md#instalación-asistida) trae el pedido listo para copiar y pegar.
+
 - Abre la sesión del agente en la raíz del ecosistema (donde está `AGENTS.md`), no dentro
   de la carpeta de un componente.
 - Al empezar, el agente revisa solo si hay trabajo pendiente, te lo muestra y te pregunta
