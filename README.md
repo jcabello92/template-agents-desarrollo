@@ -65,6 +65,13 @@ desde la raíz de su repositorio.
    git submodule add <url-de-la-plantilla> agents/marco
    ```
 
+   Luego fíjalo en la última versión publicada (el tag `vX.Y.Z` más reciente):
+
+   ```bash
+   git -C agents/marco tag --list "v*" --sort=-v:refname
+   git -C agents/marco checkout vX.Y.Z
+   ```
+
 3. **Crea `agents/proyecto/`** a partir del esqueleto. Se copia una sola vez; desde ahí es
    del ecosistema:
 
@@ -160,16 +167,28 @@ código en el repositorio de cada componente, según la
 
 ## Actualizar el marco
 
+Cada versión publicada del marco tiene un tag `vX.Y.Z` (ver la
+[regla 005](002-reglas/005-commits.md)). El ecosistema se fija en un tag, no en la rama
+principal, para no recibir cambios que todavía no se publicaron.
+
 1. Revisa en `agents/marco/VERSION` qué versión tiene el ecosistema.
-2. Trae la versión nueva de la plantilla:
+2. Trae los tags del repositorio de la plantilla y mira cuáles hay:
 
    ```bash
-   git submodule update --remote agents/marco
+   git -C agents/marco fetch --tags
+   git -C agents/marco tag --list "v*" --sort=-v:refname
    ```
 
-3. Lee en `agents/marco/CHANGELOG.md` las entradas posteriores a la versión que tenías.
-   Si alguna es un cambio MAYOR, adapta lo que indique.
-4. Haz commit en el repositorio del ecosistema: así queda fijada la nueva versión del
+3. Lee en el `CHANGELOG.md` de la versión nueva las entradas posteriores a la que tenías
+   (`git -C agents/marco show vX.Y.Z:CHANGELOG.md`). Si alguna es un cambio MAYOR, adapta
+   lo que indique.
+4. Cambia el submódulo a la versión nueva:
+
+   ```bash
+   git -C agents/marco checkout vX.Y.Z
+   ```
+
+5. Haz commit en el repositorio del ecosistema: así queda fijada la nueva versión del
    marco.
 
 Los cambios de una versión nueva en `005-proyecto-inicial/` no llegan solos a

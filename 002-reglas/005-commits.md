@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.1
+version: 1.2
 ---
 
 # Regla 005: Commits
@@ -22,7 +22,8 @@ saber, a partir de los commits, qué tipo de versión corresponde publicar.
 - Si el commit corresponde a una bitácora, debe llevar al final la línea `Bitácora: <id de la bitácora>`.
 - El idioma de la descripción sigue la regla 001: la convención del repositorio, o la que indique el humano.
 - Nunca debe incluir credenciales, tokens, claves ni archivos con secretos.
-- El agente no debe hacer push sin la aprobación del humano.
+- El agente no debe hacer push sin la aprobación del humano. Esto incluye subir tags.
+- Toda versión publicada debe marcarse con un tag anotado `vMAYOR.MENOR.PARCHE` sobre el commit que la publica. El agente solo crea tags cuando el humano decide publicar.
 - Cada cambio se commitea en el repositorio al que pertenece: la documentación de `agents/proyecto/` en el repositorio del ecosistema, y el código en el repositorio de su componente.
 
 ## 3. Detalle
@@ -87,6 +88,24 @@ anterior:
 | Al menos un `feat` | MENOR |
 | Solo otros tipos | PARCHE |
 
+### Publicar una versión
+
+Cuando el humano decide publicar:
+
+1. Determinar el incremento con la tabla anterior.
+2. Actualizar el archivo donde el repositorio declara su versión (en el marco, `VERSION`) y el `CHANGELOG`, si el repositorio tiene uno, en un commit `chore: publica la versión X.Y.Z`.
+3. Crear un tag anotado sobre ese commit, con un resumen de la versión como mensaje:
+
+   ```
+   git tag -a vX.Y.Z -m "Versión X.Y.Z: <resumen>"
+   ```
+
+4. Con la aprobación del humano, subir el commit y el tag con `git push --follow-tags`. Un `git push` solo no sube los tags.
+
+El tag permite ubicar en el historial el commit de cada versión, y que quien use el
+repositorio se fije en una versión publicada en vez de seguir la rama principal. Un tag
+publicado no se mueve ni se borra: si la versión tiene un error, se publica otra.
+
 ## 4. Ejemplos
 
 | Correcto | Incorrecto |
@@ -95,6 +114,7 @@ anterior:
 | `fix(pagos): corrige redondeo en el total con descuento` | `fix: arreglé el bug.` (pasado, punto final, sin decir qué) |
 | `feat(api)!: cambia el formato de fechas a ISO 8601` con `BREAKING CHANGE` en el cuerpo | Un cambio que rompe compatibilidad sin `!` |
 | Un commit por paso del plan | Un solo commit con todos los pasos de la bitácora |
+| Tag anotado `v1.2.0` sobre el commit que actualiza `VERSION` a `1.2.0` | Tag liviano (`git tag v1.2.0`, sin `-a`), sin mensaje ni autor |
 
 ## 5. Excepciones
 

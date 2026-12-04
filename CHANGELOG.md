@@ -26,7 +26,8 @@ versiona en el repositorio del ecosistema.
 - Los links de `AGENTS.md` pasan a ser relativos a su ubicación en `agents/marco/`.
 - Regla 002 (1.1): se listan los archivos de entrada del marco y del ecosistema, y los archivos de configuración de git.
 - Regla 004 (1.1): el marco es un submódulo; un cambio local en él se informa al humano.
-- Regla 005 (1.1): qué se commitea en cada repositorio (ecosistema, componente o plantilla).
+- Regla 005 (1.2): qué se commitea en cada repositorio (ecosistema, componente o plantilla), y cómo publicar una versión con un tag anotado `vX.Y.Z`.
+- Cada versión publicada tiene un tag. El ecosistema fija el submódulo en un tag, tanto al instalar como al actualizar, en vez de seguir la rama principal.
 - Plantilla de componente: la carpeta del componente se excluye en el `.gitignore` del ecosistema.
 - Índice de arquitectura inicial: el ejemplo de organización de carpetas incluye `agents/`.
 
@@ -38,7 +39,7 @@ Desde la raíz del ecosistema:
 2. Verifica con `git -C agents status` que el marco no tenga cambios locales: si los tiene, pásalos antes a extensiones.
 3. Saca la documentación del ecosistema del clon anterior: mueve `agents/proyecto/` a una carpeta temporal fuera de `agents/`, por ejemplo `proyecto-temporal/`.
 4. Borra la carpeta `agents/` (el clon anterior de la plantilla).
-5. Agrega el marco como submódulo: `git submodule add <url-de-la-plantilla> agents/marco`.
+5. Agrega el marco como submódulo y fíjalo en esta versión: `git submodule add <url-de-la-plantilla> agents/marco` y luego `git -C agents/marco checkout v1.0.0`.
 6. Mueve la carpeta temporal a `agents/proyecto/`.
 7. En `AGENTS.md`, `CLAUDE.md` y `GEMINI.md` de la raíz, reemplaza `agents/AGENTS.md` por `agents/marco/AGENTS.md` y agrega la línea ``Si agents/marco/ está vacía, ejecuta primero `git submodule update --init`.``
 8. Agrega al `.gitignore` de la raíz las carpetas de los componentes.
