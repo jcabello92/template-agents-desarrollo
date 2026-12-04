@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.7
+version: 1.8
 ---
 
 # Regla 005: Commits
@@ -47,7 +47,7 @@ saber, a partir de los commits, qué tipo de versión corresponde publicar.
 | Qué cambia | Repositorio |
 |---|---|
 | `agents/proyecto/` (requerimientos, bitácoras, decisiones, arquitectura, interfaces, extensiones) | El del ecosistema |
-| La versión del marco que usa el ecosistema (puntero del submódulo `agents/marco`) | El del ecosistema |
+| La versión del marco que usa el ecosistema (puntero del submódulo `agents/marco`) y su URL (`.gitmodules`) | El del ecosistema |
 | El código de un componente | El del componente |
 | El marco mismo | El de la plantilla, nunca desde un ecosistema |
 
@@ -58,7 +58,7 @@ misma línea `Bitácora:`.
 
 Lo que se commitea en el repositorio del ecosistema es documentación, aunque cambie el
 estado de un trabajo, así que usa el tipo `docs`, con el tipo de documento como alcance.
-La única excepción es la actualización del marco, que es mantenimiento: `chore(marco)`.
+La única excepción son los cambios del submódulo del marco (su versión o su URL), que son mantenimiento: `chore(marco)`.
 
 | Qué cambia | Tipo y alcance | Ejemplo |
 |---|---|---|
@@ -69,6 +69,7 @@ La única excepción es la actualización del marco, que es mantenimiento: `chor
 | Interfaz propia o de tercero | `docs(interfaz)` | `docs(interfaz): documenta la versión 2 de la API de pagos` |
 | Extensión o su índice | `docs(extension)` | `docs(extension): agrega el perfil dba` |
 | Puntero del submódulo `agents/marco` | `chore(marco)` | `chore(marco): actualiza el marco a v1.2.1` |
+| URL del submódulo `agents/marco` (`.gitmodules`) | `chore(marco)` | `chore(marco): actualiza la URL del marco` |
 
 - Si un commit toca varios tipos de documento por un mismo motivo (por ejemplo, la bitácora y la decisión que registra), el alcance es el del documento principal del cambio, normalmente la bitácora.
 - Si el cambio corresponde a una bitácora, lleva la línea `Bitácora:`, igual que los commits de código.

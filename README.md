@@ -212,6 +212,53 @@ principal, para no recibir cambios que todavía no se publicaron.
 Los cambios de una versión nueva en `005-proyecto-inicial/` no llegan solos a
 `agents/proyecto/`: si hace falta aplicarlos, el CHANGELOG lo indica.
 
+## Cambiar la URL del marco
+
+Si el repositorio de la plantilla se mueve (por ejemplo, a otro servidor git), hay que
+actualizar la URL en el repositorio de la plantilla y en cada ecosistema que lo use.
+
+### En el repositorio de la plantilla
+
+1. Crea el repositorio en el destino nuevo, vacío. Si el servidor ofrece importar o
+   hacer un mirror desde el anterior, también sirve: copia las ramas y los tags.
+2. Si no lo importaste, cambia el remoto y sube todo, incluidos los tags:
+
+   ```bash
+   git remote set-url origin <url-nueva>
+   git push -u origin main --follow-tags
+   ```
+
+3. Comprueba que el destino nuevo tiene todos los tags `vX.Y.Z`:
+
+   ```bash
+   git ls-remote --tags origin
+   ```
+
+### En cada ecosistema
+
+1. Cambia la URL del submódulo. El comando actualiza `.gitmodules` y la configuración
+   local:
+
+   ```bash
+   git submodule set-url agents/marco <url-nueva>
+   ```
+
+   Requiere git 2.25 o posterior. Con una versión anterior, edita la línea `url` de
+   `agents/marco` en `.gitmodules` y ejecuta `git submodule sync`.
+
+2. Comprueba que el submódulo llega a la URL nueva y encuentra la versión que usa:
+
+   ```bash
+   git -C agents/marco fetch --tags
+   git -C agents/marco describe --tags
+   ```
+
+3. Haz commit de `.gitmodules` en el repositorio del ecosistema. El mensaje sigue la
+   regla 005: `chore(marco): actualiza la URL del marco`.
+
+Quien ya tenga el ecosistema clonado, después de traer ese commit, ejecuta
+`git submodule sync` para que su copia local use la URL nueva.
+
 ## Adaptar el marco a un ecosistema
 
 `agents/marco/` no se modifica desde un ecosistema. Lo que se agregue o cambie va en

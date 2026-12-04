@@ -19,6 +19,15 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+- README: nueva sección "Cambiar la URL del marco".
+  - En el repositorio de la plantilla: cambiar el remoto, subir la rama y los tags, y comprobar que llegaron.
+  - En cada ecosistema: `git submodule set-url`, comprobar que el submódulo encuentra su versión, y hacer commit de `.gitmodules`.
+  - Quien ya tenga el ecosistema clonado ejecuta `git submodule sync`.
+- Regla 005 (1.8): el cambio de URL del submódulo se commitea en el repositorio del ecosistema como `chore(marco): actualiza la URL del marco`.
+- `AGENTS.md`: el mapa menciona el cambio de URL entre los contenidos del README.
+
 ## 1.4.2
 
 Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.

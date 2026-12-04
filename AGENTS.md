@@ -58,7 +58,7 @@ Select-String -Path agents/proyecto/003-requerimientos/*.md -Pattern '^estado: (
 agents/
   marco/                     Submódulo, genérico entre ecosistemas. No se modifica desde un ecosistema.
     AGENTS.md                Este archivo.
-    README.md                Instalación y actualización del marco.
+    README.md                Instalación, actualización y cambio de URL del marco.
     CHANGELOG.md             Cambios de cada versión del marco y sus notas "Al actualizar".
     VERSION                  Versión del marco que usa el ecosistema.
     001-plantillas/          Plantilla de cada tipo de documento.
