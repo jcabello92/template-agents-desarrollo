@@ -17,7 +17,7 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
-## Sin publicar
+## 1.2.0
 
 - Regla 006: ramas y PR.
   - En los componentes, cada bitácora trabaja en una rama `bitacora/<id>-<tema>`, con el mismo nombre en todos los componentes afectados.
