@@ -19,7 +19,7 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
-## Sin publicar
+## 1.8.0
 
 - README: nueva "Instalación asistida". Un pedido listo para pegarle al agente en la raíz del ecosistema: agrega el marco como submódulo, copia el esqueleto, crea los archivos de entrada sin sobrescribir los que existan, propone el `.gitignore` y la arquitectura, hace commit sin push y deja al agente rigiéndose por `agents/marco/AGENTS.md`. La instalación de siempre pasa a llamarse "Instalación manual".
 - README: el repositorio oficial del marco es `https://github.com/jcabello92/template-agents-desarrollo.git`, y el comando de instalación lo usa en vez de `<url-de-la-plantilla>`.
