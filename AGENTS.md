@@ -10,6 +10,10 @@ Las rutas que aparecen como texto en este archivo son relativas a la raíz del e
 que es también donde se abre la sesión del agente. Los links son relativos a este archivo,
 que está en `agents/marco/`.
 
+En los documentos de las carpetas del marco y del proyecto, las rutas escritas como texto son
+relativas a `agents/` (`marco/...`, `proyecto/...`), y los links, relativos al archivo que
+los contiene (ver la regla 002).
+
 La raíz del ecosistema es un repositorio git propio, distinto del de cada componente:
 
 - `agents/marco/` es un submódulo que apunta al repositorio de la plantilla del marco.
@@ -54,8 +58,8 @@ Select-String -Path agents/proyecto/003-requerimientos/*.md -Pattern '^estado: (
 agents/
   marco/                     Submódulo, genérico entre ecosistemas. No se modifica desde un ecosistema.
     AGENTS.md                Este archivo.
-    README.md                Instalación, actualización y migración del marco.
-    CHANGELOG.md             Cambios de cada versión del marco.
+    README.md                Instalación y actualización del marco.
+    CHANGELOG.md             Cambios de cada versión del marco y cómo migrar en los cambios MAYOR.
     VERSION                  Versión del marco que usa el ecosistema.
     001-plantillas/          Plantilla de cada tipo de documento.
     002-reglas/              Normas que todo agente cumple siempre.

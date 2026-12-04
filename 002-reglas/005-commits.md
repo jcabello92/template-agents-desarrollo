@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.4
+version: 1.5
 ---
 
 # Regla 005: Commits
@@ -19,7 +19,7 @@ saber, a partir de los commits, qué tipo de versión corresponde publicar.
 - El título no debe superar los 72 caracteres, va en imperativo y sin punto final.
 - Si el commit necesita explicación, el cuerpo va separado del título por una línea en blanco y explica por qué se hizo el cambio.
 - Cada commit debe contener un solo cambio lógico. En los flujos 001 y 002, lo habitual es un commit por paso del plan, en la rama de la bitácora (regla 006).
-- Si el commit corresponde a una bitácora, debe llevar al final la línea `Bitácora: <id de la bitácora>`.
+- Si el commit corresponde a una bitácora, debe llevar al final la línea `Bitácora: <YYYYMMDD-HHMMSS-tema>`: el nombre del archivo de la bitácora sin `.md`, que es también el nombre de su rama (regla 006).
 - El idioma de la descripción sigue la regla 001: la convención del repositorio, o la que indique el humano.
 - Nunca debe incluir credenciales, tokens, claves ni archivos con secretos.
 - El agente no debe hacer push sin la aprobación del humano. Esto incluye subir tags.

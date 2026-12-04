@@ -100,7 +100,7 @@ interfaces creadas o modificadas en proyecto/005-interfaces/.
 
 <!--
 Una fila por cada componente afectado, según la regla 006. La rama se llama
-bitacora/<id>-<tema>, igual en todos los componentes. El "Orden" es el orden de merge
+bitacora/<YYYYMMDD-HHMMSS-tema>, igual en todos los componentes. El "Orden" es el orden de merge
 indicado en el plan. Estados del PR: sin-pr, abierto, mergeado, cerrado.
 -->
 

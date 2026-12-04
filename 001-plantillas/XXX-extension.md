@@ -17,7 +17,7 @@ Si lo que se agrega o reemplaza es una regla, un perfil, un flujo o una plantill
 uses esta plantilla: usa la plantilla de ese tipo y agrega al encabezado los campos
 `extension` y `reemplaza`, como indica la regla 004.
 
-- Ubicación: proyecto/006-extensiones/<NNN>-<tipo-en-plural>/, una carpeta por tipo nuevo.
+- Ubicación: proyecto/006-extensiones/<NNN>-<tipo-en-plural>/, una carpeta por tipo nuevo, numerada desde 101 (regla 004).
 - Registra la extensión en proyecto/006-extensiones/000-indice.md.
 - Reemplaza todo lo que esté entre < >.
 - Borra estos comentarios de guía al terminar.

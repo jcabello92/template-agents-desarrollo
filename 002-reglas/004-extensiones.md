@@ -2,7 +2,7 @@
 tipo: regla
 id: 004
 nombre: extensiones
-version: 1.1
+version: 1.2
 ---
 
 # Regla 004: Extensiones
@@ -33,7 +33,8 @@ agente lo detecta, debe avisar al humano en vez de commitearlo.
 
 ### Estructura
 
-La carpeta de extensiones replica la estructura del marco:
+La carpeta de extensiones replica las carpetas de documentos del marco (001 a 004), y
+agrega una carpeta por cada tipo de documento nuevo:
 
 ```
 proyecto/006-extensiones/
@@ -42,8 +43,11 @@ proyecto/006-extensiones/
   002-reglas/
   003-flujos/
   004-perfiles/
-  005-<tipo-nuevo>/    # solo si el ecosistema agrega un tipo que el marco no tiene
+  101-<tipo-nuevo>/    # solo si el ecosistema agrega un tipo que el marco no tiene
 ```
+
+Las carpetas de tipos nuevos se numeran desde `101` (`101-`, `102-`…), para no chocar
+con las carpetas que tiene o pueda agregar el marco (por ejemplo, `005-proyecto-inicial/`).
 
 ### Qué plantilla usar
 

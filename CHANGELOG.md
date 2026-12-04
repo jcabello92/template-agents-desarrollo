@@ -17,6 +17,25 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Flujos 001 (1.3) y 002 (1.2):
+  - Las tablas de estados de la bitácora incluyen las transiciones que ya usaban las excepciones: `en-ejecucion` → `planificada` (plan inviable), `bloqueada` → `planificada` y `en-verificacion` → `cancelada`. Las dos tablas quedan iguales.
+  - Las tablas de participantes incluyen la aprobación para subir ramas y abrir PR, y el merge.
+  - La verificación y el cierre contemplan los repositorios sin remoto.
+  - El flujo 002 agrega la excepción "un paso del plan resulta inviable".
+  - El flujo 001 ya no repite la búsqueda de trabajo pendiente: remite a `AGENTS.md`.
+- Regla 005 (1.5): la línea `Bitácora:` de los commits usa el nombre del archivo de la bitácora sin `.md` (`YYYYMMDD-HHMMSS-tema`), igual que el ejemplo de formato y que la rama.
+- Regla 006 (1.1): la rama se nombra con ese mismo formato, y se indica cómo registrar en la bitácora un repositorio sin remoto.
+- Regla 004 (1.2) y plantilla de extensión: las carpetas de tipos nuevos en `006-extensiones/` se numeran desde `101`, porque `005` choca con `005-proyecto-inicial/` del marco.
+- Regla 002 (1.2) y `AGENTS.md`: se documenta la convención de rutas. En los documentos de las carpetas del marco y del proyecto, las rutas en texto son relativas a `agents/`; en los archivos de la raíz del marco, a la raíz del ecosistema.
+- `AGENTS.md`: el mapa ubica la guía de migración en el CHANGELOG, no en el README.
+
+Al actualizar, si el ecosistema creó una carpeta `005-<tipo>/` en `006-extensiones/`, puede
+mantenerla o renombrarla a `101-<tipo>/`, actualizando los links que apunten a ella.
+
 ## 1.2.0
 
 - Regla 006: ramas y PR.

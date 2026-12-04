@@ -2,7 +2,7 @@
 tipo: regla
 id: 006
 nombre: ramas-y-pr
-version: 1.0
+version: 1.1
 ---
 
 # Regla 006: Ramas y PR
@@ -17,7 +17,7 @@ repositorios: esta regla define cómo coordinarlos.
 ## 2. Regla
 
 - En el repositorio de un componente, el agente no debe commitear directamente en la rama principal: cada bitácora trabaja en su propia rama.
-- La rama se llama `bitacora/<id-de-la-bitacora>-<tema>`, igual que el archivo de la bitácora sin `.md`, y debe partir de la rama principal actualizada del componente.
+- La rama se llama `bitacora/<YYYYMMDD-HHMMSS-tema>`, con el nombre del archivo de la bitácora sin `.md`, y debe partir de la rama principal actualizada del componente.
 - Si la bitácora afecta a varios componentes, la rama debe tener el mismo nombre en todos.
 - Al terminar la ejecución, se debe abrir un PR por cada repositorio afectado, con link a la bitácora. Subir la rama y abrir el PR requieren la aprobación del humano (regla 005).
 - El agente no debe hacer el merge de un PR, salvo que el humano se lo pida expresamente para ese PR.
@@ -55,7 +55,7 @@ La rama principal de cada componente está en su documento de arquitectura (secc
 
 - **Título:** en el formato de la regla 005, resumiendo el cambio (`feat(auth): agrega inicio de sesión con Google`).
 - **Descripción:**
-  - El id de la bitácora y su ruta en el repositorio del ecosistema (o su URL, si el repositorio está publicado).
+  - El nombre de la bitácora (`YYYYMMDD-HHMMSS-tema`) y su ruta en el repositorio del ecosistema (o su URL, si el repositorio está publicado).
   - Un resumen de lo que cambia en este componente.
   - Los criterios de aceptación que corresponden a este componente.
   - Si hay PR relacionados en otros repositorios: su link y el orden de merge.
@@ -70,7 +70,7 @@ La rama principal de cada componente está en su documento de arquitectura (secc
 
 | Estado | Significado |
 |---|---|
-| `sin-pr` | La rama existe, pero todavía no tiene PR |
+| `sin-pr` | La rama existe, pero todavía no tiene PR (o el repositorio no tiene remoto) |
 | `abierto` | El PR está abierto, esperando revisión o merge |
 | `mergeado` | El PR se integró a la rama principal |
 | `cerrado` | El PR se cerró sin merge; el motivo queda en el registro de avances |
@@ -87,7 +87,7 @@ La rama principal de cada componente está en su documento de arquitectura (secc
 ## 5. Excepciones
 
 - Si el repositorio de un componente tiene su propia convención (por ejemplo, git flow con rama `develop`, o nombres de rama obligatorios), se sigue la del repositorio y se informa al humano.
-- Si el repositorio no tiene remoto, no hay PR: se trabaja igual en una rama, el humano la revisa localmente y aprueba el merge.
+- Si el repositorio no tiene remoto, no hay PR: se trabaja igual en una rama, el humano la revisa localmente y aprueba el merge. En "Ramas y PR" de la bitácora, la columna PR dice `sin remoto` y el estado pasa de `sin-pr` a `mergeado`.
 - Si el humano indica expresamente que un cambio se haga en la rama principal (por ejemplo, en un repositorio personal sin revisión), se registra esa indicación en la bitácora.
 
 ## 6. Referencias

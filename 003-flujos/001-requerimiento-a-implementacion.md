@@ -2,7 +2,7 @@
 tipo: flujo
 id: 001
 nombre: requerimiento-a-implementacion
-version: 1.2
+version: 1.3
 ---
 
 # Flujo: Requerimiento a implementación
@@ -22,7 +22,7 @@ trabajo en el punto exacto donde quedó.
 
 | Participante | Perfil | Responsabilidad en este flujo |
 |---|---|---|
-| Humano | — | Escribe el requerimiento, responde observaciones, aprueba el plan y acepta el resultado |
+| Humano | — | Escribe el requerimiento, responde observaciones, aprueba el plan, aprueba que se suban las ramas y se abran los PR, acepta el resultado y mergea los PR (o le pide al agente que lo haga) |
 | Agente | `analista` | Revisa el requerimiento y detecta ambigüedades |
 | Agente | `planificador` | Crea la bitácora con el plan y los criterios de aceptación |
 | Agente | `implementador` | Ejecuta el plan y registra avances |
@@ -57,9 +57,9 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 | Estado | Significado | Siguiente estado posible |
 |---|---|---|
 | `planificada` | Tiene plan y criterios de aceptación; espera aprobación del humano | `en-ejecucion`, `cancelada` |
-| `en-ejecucion` | El plan se está ejecutando | `bloqueada`, `en-verificacion`, `cancelada` |
-| `bloqueada` | Necesita una respuesta o acción del humano para continuar | `en-ejecucion`, `cancelada` |
-| `en-verificacion` | La implementación terminó y se está comprobando | `en-ejecucion` (si falla), `finalizada` |
+| `en-ejecucion` | El plan se está ejecutando | `bloqueada`, `en-verificacion`, `planificada` (si el plan resulta inviable), `cancelada` |
+| `bloqueada` | Necesita una respuesta o acción del humano para continuar | `en-ejecucion`, `planificada` (si hay que rehacer el plan), `cancelada` |
+| `en-verificacion` | La implementación terminó y se está comprobando | `en-ejecucion` (si falla o la revisión de un PR pide cambios), `finalizada`, `cancelada` |
 | `finalizada` | Verificada, aceptada por el humano y cerrada | — |
 | `cancelada` | Se abandonó; el motivo queda registrado en la bitácora | — |
 
@@ -144,7 +144,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 
 - **Objetivo:** comprobar que el resultado cumple los criterios de aceptación.
 - **Perfil:** `verificador`.
-- **Entrada:** bitácora `en-ejecucion` con todos los pasos completados y sus PR abiertos.
+- **Entrada:** bitácora `en-ejecucion` con todos los pasos completados y sus PR abiertos (en un repositorio sin remoto, la rama lista para revisar; ver la regla 006).
 - **Pasos:**
   1. Marcar la bitácora como `en-verificacion`.
   2. Ejecutar las pruebas que correspondan sobre la rama de cada componente, y revisar el resultado de la integración continua de cada PR si existe.
@@ -170,7 +170,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
   3. Escribir el resumen final en la bitácora.
   4. Presentar el resultado al humano, con los PR a mergear y su orden.
   5. Con la aceptación del humano, mergear los PR en el orden del plan: los mergea el humano, o el agente si el humano se lo pide expresamente (regla 006). Registrar cada merge en "Ramas y PR".
-  6. Con todos los PR mergeados, o con la indicación del humano de cerrar igual, marcar la bitácora como `finalizada`.
+  6. Con todos los PR mergeados (o las ramas mergeadas localmente, en repositorios sin remoto), o con la indicación del humano de cerrar igual, marcar la bitácora como `finalizada`.
 - **Documenta:** el resumen final, lo que se haya completado en el checklist y el estado de cada PR.
 - **Salida:** bitácora `finalizada`.
 - **Punto de control humano:** el humano acepta el resultado. Si no lo acepta, registrar el motivo y volver a la etapa que corresponda.
@@ -179,14 +179,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 
 - El "Punto de retoma" de la bitácora se actualiza al terminar cada paso, no al final de la sesión. Así, una interrupción inesperada pierde como máximo el paso en curso.
 - El "Punto de retoma" indica qué se completó, qué falta y cuál es el siguiente paso concreto.
-- Al iniciar una sesión, el agente busca, en este orden:
-  1. Bitácoras con estado `planificada`, `en-ejecucion`, `bloqueada` o `en-verificacion`: trabajo empezado. Lee su "Punto de retoma".
-  2. Requerimientos con estado `revisado`: listos para planificar.
-  3. Requerimientos con estado `pendiente`: nuevos, por revisar.
-  4. Requerimientos con estado `observado`: esperan respuestas del humano.
-  Presenta el resumen al humano y le pregunta con qué continuar antes de empezar trabajo nuevo.
-- Los requerimientos `planificado` no se listan: su avance se sigue en su bitácora.
-- El estado se busca en el encabezado de cada archivo (campo `estado:`), sin necesidad de abrir todos los archivos.
+- Al iniciar una sesión, el agente busca el trabajo pendiente como indica `marco/AGENTS.md` ("Al iniciar cada sesión"): primero las bitácoras empezadas, cuyo "Punto de retoma" lee, y después los requerimientos `revisado`, `pendiente` y `observado`, en ese orden. Los requerimientos `planificado` no se listan: su avance se sigue en su bitácora.
 
 ## 9. Excepciones
 

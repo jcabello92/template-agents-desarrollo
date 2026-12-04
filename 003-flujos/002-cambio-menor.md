@@ -2,7 +2,7 @@
 tipo: flujo
 id: 002
 nombre: cambio-menor
-version: 1.1
+version: 1.2
 ---
 
 # Flujo: Cambio menor
@@ -40,7 +40,7 @@ que no cumple las condiciones, el agente le indica cuál no se cumple antes de s
 
 | Participante | Perfil | Responsabilidad en este flujo |
 |---|---|---|
-| Humano | — | Pide el cambio, aprueba el plan y acepta el resultado |
+| Humano | — | Pide el cambio, aprueba el plan, aprueba que se suba la rama y se abra el PR, acepta el resultado y mergea el PR (o le pide al agente que lo haga) |
 | Agente | `planificador` | Confirma que es un cambio menor y crea la bitácora con el plan |
 | Agente | `implementador` | Ejecuta el plan y registra avances |
 | Agente | `verificador` | Comprueba el resultado y cierra |
@@ -61,15 +61,15 @@ interfaces o arquitectura.
 
 ### Bitácora
 
-Usa los mismos estados que el flujo 001, para que la búsqueda de trabajo pendiente al
+Usa los mismos estados y transiciones que el flujo 001, para que la búsqueda de trabajo pendiente al
 iniciar una sesión los encuentre igual.
 
 | Estado | Significado | Siguiente estado posible |
 |---|---|---|
 | `planificada` | Tiene plan y criterios de aceptación; espera aprobación del humano | `en-ejecucion`, `cancelada` |
-| `en-ejecucion` | El plan se está ejecutando | `bloqueada`, `en-verificacion`, `cancelada` |
-| `bloqueada` | Necesita una respuesta o acción del humano para continuar | `en-ejecucion`, `planificada`, `cancelada` |
-| `en-verificacion` | La implementación terminó y se está comprobando | `en-ejecucion` (si falla), `finalizada` |
+| `en-ejecucion` | El plan se está ejecutando | `bloqueada`, `en-verificacion`, `planificada` (si el plan resulta inviable), `cancelada` |
+| `bloqueada` | Necesita una respuesta o acción del humano para continuar | `en-ejecucion`, `planificada` (si hay que rehacer el plan), `cancelada` |
+| `en-verificacion` | La implementación terminó y se está comprobando | `en-ejecucion` (si falla o la revisión de un PR pide cambios), `finalizada`, `cancelada` |
 | `finalizada` | Verificada, aceptada por el humano y cerrada | — |
 | `cancelada` | Se abandonó o se pasó al flujo 001; el motivo queda registrado | — |
 
@@ -120,7 +120,7 @@ iniciar una sesión los encuentre igual.
 
 - **Objetivo:** comprobar el resultado y cerrar el trabajo.
 - **Perfil:** `verificador`.
-- **Entrada:** bitácora `en-ejecucion` con todos los pasos completados y el PR abierto.
+- **Entrada:** bitácora `en-ejecucion` con todos los pasos completados y el PR abierto (en un repositorio sin remoto, la rama lista para revisar; ver la regla 006).
 - **Pasos:**
   1. Marcar la bitácora como `en-verificacion`.
   2. Ejecutar las pruebas que correspondan sobre la rama, y revisar el resultado de la integración continua del PR si existe.
@@ -128,7 +128,7 @@ iniciar una sesión los encuentre igual.
   4. Revisar el checklist de consistencia: confirmar que no se tocaron interfaces, arquitectura ni decisiones, y que la documentación del producto exigida está actualizada.
   5. Escribir el resumen final y presentar el resultado al humano, con el PR a mergear.
   6. Con la aceptación del humano, mergear el PR: lo mergea el humano, o el agente si el humano se lo pide expresamente (regla 006). Registrar el merge en "Ramas y PR".
-  7. Con el PR mergeado, o con la indicación del humano de cerrar igual, marcar la bitácora como `finalizada`.
+  7. Con el PR mergeado (o la rama mergeada localmente, en un repositorio sin remoto), o con la indicación del humano de cerrar igual, marcar la bitácora como `finalizada`.
 - **Documenta:** el resultado de las pruebas y de cada criterio, el checklist, el resumen final y el estado del PR, en la bitácora.
 - **Salida:** bitácora `finalizada`.
 - **Punto de control humano:** el humano acepta el resultado. Si no lo acepta, registrar el motivo y volver a la etapa que corresponda.
@@ -149,6 +149,7 @@ ejecución.
 | Durante la ejecución, una condición de cambio menor deja de cumplirse | Detenerse, registrar en "Bloqueos" qué condición dejó de cumplirse y preguntar al humano si se pasa al flujo 001 o se reduce el alcance | Bitácora `bloqueada` |
 | El humano decide pasar al flujo 001 | Registrar el motivo y lo hecho hasta ahí. El humano escribe el requerimiento, que en "Referencias" enlaza esta bitácora. Si ya hay una rama o un PR, el humano decide si se cierran o los reutiliza la nueva bitácora | Bitácora `cancelada` |
 | El humano decide reducir el alcance | Rehacer el plan dentro de las condiciones y pedir de nuevo la aprobación | Bitácora `planificada` |
+| Un paso del plan resulta inviable | Registrar el motivo y volver a la etapa 1 para rehacer el plan, dentro de las condiciones de cambio menor | Bitácora `planificada` (con plan nuevo) |
 | Se necesita una respuesta o acción del humano | Registrar en "Bloqueos" qué se necesita y por qué | Bitácora `bloqueada` |
 | Un criterio de aceptación falla | Registrar qué falla y volver a la etapa 2 | Bitácora `en-ejecucion` |
 | La revisión del PR pide cambios | Registrar los comentarios y volver a la etapa 2; los cambios se commitean en la misma rama | Bitácora `en-ejecucion` |
