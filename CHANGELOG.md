@@ -19,6 +19,15 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación.
+
+- Regla 006 (1.7), sección "Proyecto individual": cuando una bitácora termina sin merge (se cancela o el humano indica cerrarla sin mergear), el agente commitea su estado final en la rama de la bitácora y lleva ese mismo archivo a la rama principal. Antes se commiteaba en la rama principal una versión sin los avances registrados en la rama, que se perdían al borrarla, y una bitácora que continuara el trabajo chocaba en ese archivo al mergear.
+- Regla 006 (1.7): en un repositorio sin remoto, una bitácora que termina sin merge registra su rama como `cerrado`.
+
+Al actualizar, en un proyecto individual con una bitácora cancelada cuya rama todavía exista, lleva a la rama principal la versión de la bitácora que está en la rama, con su estado `cancelada`.
+
 ## 1.5.3
 
 Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.

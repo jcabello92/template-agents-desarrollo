@@ -2,7 +2,7 @@
 tipo: regla
 id: 006
 nombre: ramas-y-pr
-version: 1.6
+version: 1.7
 ---
 
 # Regla 006: Ramas y PR
@@ -46,10 +46,16 @@ obligaría a cambiar de rama en cada paso. Por eso:
 
 - Hasta que empieza la ejecución, todo se commitea en la rama principal: el requerimiento, sus revisiones y la bitácora recién creada, en estado `planificada`. Así, una sesión nueva la encuentra como pendiente.
 - Desde que se crea la rama de la bitácora y hasta su merge, los cambios de `agents/proyecto/` que corresponden a esa bitácora (la propia bitácora, sus decisiones, interfaces y arquitectura) se commitean en esa rama, junto con el código, y llegan a la rama principal con el merge.
-- Lo que se registra después del merge (el estado `mergeado` del PR y la bitácora `finalizada`) ya no puede viajar en la rama: se commitea en la rama principal. Lo mismo vale si el humano indica cerrar la bitácora sin merge.
+- Lo que se registra después del merge (el estado `mergeado` del PR y la bitácora `finalizada`) ya no puede viajar en la rama: se commitea en la rama principal.
 - Los cambios de `agents/proyecto/` que no corresponden a esa bitácora (por ejemplo, otro requerimiento) se siguen commiteando en la rama principal.
 - Al retomar, si existe la rama `bitacora/<YYYYMMDD-HHMMSS-tema>` de una bitácora pendiente, el estado actualizado está en esa rama: el agente la abre antes de leer el "Punto de retoma".
-- Si la bitácora se cancela, el agente commitea en la rama principal la bitácora con estado `cancelada` y el motivo, para que no quede como pendiente. El PR se cierra sin merge y la rama se borra, con la aprobación del humano, salvo que otra bitácora vaya a continuar el trabajo: en ese caso la rama se conserva hasta que la nueva bitácora crea la suya (ver la sección 2).
+- Si la bitácora termina sin merge (se cancela, o el humano indica cerrarla sin mergear), su registro completo está en la rama y la rama principal tiene una versión anterior. Para que no se pierda ni quede como pendiente:
+  1. Si corresponde, con la aprobación del humano, el agente cierra el PR sin merge.
+  2. Commitea en la rama de la bitácora su estado final (`cancelada` y el motivo, o `finalizada` y la indicación del humano) y el estado del PR.
+  3. Lleva ese mismo archivo a la rama principal, sin cambios, y lo commitea ahí: `git checkout bitacora/<YYYYMMDD-HHMMSS-tema> -- agents/proyecto/004-bitacoras/<YYYYMMDD-HHMMSS-tema>.md`. Como el archivo queda idéntico en las dos ramas, un merge posterior de una rama que parta de esta no choca en él.
+  4. Con la aprobación del humano, borra la rama, salvo que otra bitácora vaya a continuar el trabajo: en ese caso la rama se conserva hasta que la nueva bitácora crea la suya (ver la sección 2).
+
+  Las decisiones, interfaces y arquitectura commiteadas en la rama no se llevan a la rama principal, porque describen un trabajo que no se integró. Si una bitácora nueva continúa el trabajo, las recibe con su rama.
 
 ### Ciclo de una rama
 
@@ -89,7 +95,7 @@ La rama principal de cada componente está en su documento de arquitectura (secc
 | `sin-pr` | La rama existe, pero todavía no tiene PR (o el repositorio no tiene remoto) |
 | `abierto` | El PR está abierto, esperando revisión o merge |
 | `mergeado` | El PR se integró a la rama principal |
-| `cerrado` | El PR se cerró sin merge; el motivo queda en el registro de avances |
+| `cerrado` | El PR se cerró sin merge (o, sin remoto, la rama se descartó sin merge); el motivo queda en el registro de avances |
 
 ## 4. Ejemplos
 
@@ -104,7 +110,7 @@ La rama principal de cada componente está en su documento de arquitectura (secc
 ## 5. Excepciones
 
 - Si el repositorio de un componente tiene su propia convención (por ejemplo, git flow con rama `develop`, o nombres de rama obligatorios), se sigue la del repositorio y se informa al humano.
-- Si el repositorio no tiene remoto, no hay PR: se trabaja igual en una rama, el humano la revisa localmente y aprueba el merge. En "Ramas y PR" de la bitácora, la columna PR dice `sin remoto` y el estado pasa de `sin-pr` a `mergeado`.
+- Si el repositorio no tiene remoto, no hay PR: se trabaja igual en una rama, el humano la revisa localmente y aprueba el merge. En "Ramas y PR" de la bitácora, la columna PR dice `sin remoto` y el estado pasa de `sin-pr` a `mergeado`, o a `cerrado` si la bitácora termina sin merge.
 - Si el humano indica expresamente que un cambio se haga en la rama principal (por ejemplo, en un repositorio personal sin revisión), se registra esa indicación en la bitácora.
 
 ## 6. Referencias
