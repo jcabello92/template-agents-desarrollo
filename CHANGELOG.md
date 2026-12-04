@@ -19,6 +19,15 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación.
+
+- Regla 006 (1.8) y flujo 001 (1.6): nueva sección "Documentación de una bitácora cancelada". En un ecosistema, si una bitácora se cancela y ninguna otra continúa el trabajo, el agente revierte, con la aprobación del humano, los cambios que hizo en interfaces y arquitectura, y marca sus decisiones como `obsoleta`. Antes quedaban en la rama principal describiendo un trabajo que no se integró. En un proyecto individual ya no llegaban a la rama principal.
+- Regla 002 (1.7): una ruta que empieza con `agents/` se lee desde la raíz del ecosistema. Así se usa en las reglas para la carpeta misma, el submódulo, lo que se commitea y los comandos.
+
+Al actualizar, si el ecosistema tiene bitácoras canceladas sin continuación que dejaron interfaces, arquitectura o decisiones en la rama principal, aplica la sección "Documentación de una bitácora cancelada" de la regla 006.
+
 ## 1.5.4
 
 Correcciones de inconsistencias en la documentación.

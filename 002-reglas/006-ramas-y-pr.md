@@ -2,7 +2,7 @@
 tipo: regla
 id: 006
 nombre: ramas-y-pr
-version: 1.7
+version: 1.8
 ---
 
 # Regla 006: Ramas y PR
@@ -19,7 +19,7 @@ repositorios: esta regla define cómo coordinarlos.
 - En el repositorio de un componente, el agente no debe commitear directamente en la rama principal: cada bitácora trabaja en su propia rama.
 - La rama se llama `bitacora/<YYYYMMDD-HHMMSS-tema>`, con el nombre del archivo de la bitácora sin `.md`, y debe partir de la rama principal actualizada del componente, salvo cuando continúa una bitácora cancelada (ver más abajo).
 - Si la bitácora afecta a varios componentes, la rama debe tener el mismo nombre en todos.
-- Si una bitácora se cancela, su PR se cierra sin merge y su rama se borra, ambos con la aprobación del humano, salvo que otra bitácora vaya a continuar el trabajo.
+- Si una bitácora se cancela, su PR se cierra sin merge y su rama se borra, ambos con la aprobación del humano, salvo que otra bitácora vaya a continuar el trabajo. Lo mismo vale para la documentación que la bitácora cambió en `agents/proyecto/` (ver "Documentación de una bitácora cancelada").
 - Una rama pertenece a una sola bitácora. Si una bitácora nueva continúa el trabajo de otra que se canceló (por ejemplo, al pasar del flujo 002 al 001), crea su propia rama a partir de la anterior. Al cancelar la bitácora anterior, su PR se cierra sin merge, pero su rama se conserva hasta que la nueva bitácora crea la suya a partir de ella; recién entonces se borra, con la aprobación del humano.
 - Al terminar la ejecución, se debe abrir un PR por cada repositorio afectado, con link a la bitácora. Subir la rama y abrir el PR requieren la aprobación del humano (regla 005).
 - El agente no debe hacer el merge de un PR, salvo que el humano se lo pida expresamente para ese PR.
@@ -37,6 +37,24 @@ Al iniciar una sesión, el agente busca el trabajo pendiente en `agents/proyecto
 bitácora viviera en una rama, una sesión nueva no la encontraría y el trabajo no se
 podría retomar. Por eso el estado del trabajo siempre está en la rama principal del
 repositorio del ecosistema, aunque el código esté en una rama del componente.
+
+### Documentación de una bitácora cancelada
+
+Durante la ejecución, el implementador actualiza interfaces y arquitectura, y registra
+decisiones, en el momento en que ocurren. En un ecosistema, esos cambios llegan a la rama
+principal del repositorio del ecosistema antes de que el código se integre. Si la
+bitácora se cancela y ninguna otra va a continuar el trabajo, describen algo que no
+existe. Por eso, con la aprobación del humano, el agente:
+
+- Revierte en `proyecto/005-interfaces/` y `proyecto/001-arquitectura/` los cambios que hizo la bitácora, por ejemplo con `git revert` de sus commits o editando los documentos, y lo commitea con la línea `Bitácora:` de la bitácora cancelada.
+- Marca como `obsoleta` cada decisión que registró la bitácora, con el motivo en su historial.
+- Registra en la bitácora cancelada qué revirtió y qué decisiones marcó.
+
+Si otra bitácora va a continuar el trabajo, esos documentos se conservan y la bitácora
+nueva los toma como punto de partida.
+
+En un proyecto individual no hace falta revertir: esos documentos están en la rama de la
+bitácora y no llegan a la rama principal (ver la sección siguiente).
 
 ### Proyecto individual
 

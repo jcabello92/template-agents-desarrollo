@@ -2,7 +2,7 @@
 tipo: regla
 id: 002
 nombre: nombres-de-archivos
-version: 1.6
+version: 1.7
 ---
 
 # Regla 002: Nombres de archivos
@@ -62,6 +62,7 @@ cualquier sistema operativo, y que el nombre indique de qué tipo es cada docume
 ### Rutas dentro de los documentos
 
 - Las rutas escritas como texto en los documentos de `marco/` y `proyecto/` son relativas a `agents/`: `marco/002-reglas/`, `proyecto/004-bitacoras/`. Así se usan, por ejemplo, en la tabla de esta sección y en el campo `reemplaza` de una extensión.
+- Una ruta que empieza con `agents/` se lee desde la raíz del ecosistema. Se usa para la carpeta `agents/` misma, para el submódulo `agents/marco`, para hablar de lo que se commitea en un repositorio (`agents/proyecto/`) y en los comandos, que se ejecutan desde la raíz.
 - Los links son relativos al archivo que los contiene: `[Regla 003](003-fecha-y-hora.md)`, `[Índice](../../proyecto/001-arquitectura/000-indice.md)`.
 - Excepción: en `AGENTS.md` y `README.md` de la raíz del marco, y en los archivos de entrada de la raíz del ecosistema, las rutas escritas como texto son relativas a la raíz del ecosistema (`agents/marco/...`), porque es desde donde se abre la sesión y se ejecutan los comandos.
 - En `CHANGELOG.md`, que registra los cambios del marco, los elementos del marco se nombran por su ruta dentro del marco (`005-proyecto-inicial/`).
