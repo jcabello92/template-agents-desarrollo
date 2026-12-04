@@ -13,9 +13,25 @@ El incremento de cada versión se determina a partir de los tipos de commit, seg
 [regla 005](002-reglas/005-commits.md).
 
 Al actualizar un ecosistema, revisa las entradas posteriores a la versión que tenía.
+Cualquier versión puede incluir una nota "Al actualizar" (o una sección "Cómo migrar") con ajustes para los ecosistemas
+existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
+
+## Sin publicar
+
+- Regla 006 (1.3): nueva sección "Proyecto individual", para cuando documentación y código comparten repositorio.
+  - Todo lo anterior a la ejecución, incluida la bitácora recién creada, se commitea en la rama principal.
+  - Desde que se crea la rama de la bitácora, su documentación se commitea en esa rama junto con el código y llega a la rama principal con el merge.
+  - Al retomar, si existe la rama de una bitácora pendiente, su estado actualizado está en esa rama.
+  - Si la bitácora se cancela, su estado `cancelada` se commitea en la rama principal.
+- `AGENTS.md` y README: reflejan el caso del proyecto individual.
+- Plantilla de componente: la carpeta del componente no se excluye en el `.gitignore` en un proyecto individual, como ya indicaba el README.
+- CHANGELOG, README y `AGENTS.md`: cualquier versión puede incluir una nota "Al actualizar". Es obligatoria en los cambios MAYOR y recomendada en los demás. Antes se decía que solo había que adaptar lo indicado en los MAYOR.
+
+Al actualizar, en un proyecto individual con bitácoras en curso, sigue la sección
+"Proyecto individual" de la regla 006 desde el próximo commit.
 
 ## 1.3.2
 

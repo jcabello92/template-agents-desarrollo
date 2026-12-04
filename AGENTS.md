@@ -27,7 +27,7 @@ Antes de cualquier tarea, en este orden:
 2. **Leer el índice de extensiones** `agents/proyecto/006-extensiones/000-indice.md`. Lo que esté registrado ahí agrega o reemplaza partes del marco.
 3. **Leer el índice de arquitectura** `agents/proyecto/001-arquitectura/000-indice.md`, para saber qué componentes existen y dónde está cada uno.
 4. **Buscar trabajo pendiente**, en este orden:
-   1. Bitácoras en `agents/proyecto/004-bitacoras/` con estado `planificada`, `en-ejecucion`, `bloqueada` o `en-verificacion`: trabajo empezado. El campo `flujo:` de cada una indica qué flujo seguir al retomarla.
+   1. Bitácoras en `agents/proyecto/004-bitacoras/` con estado `planificada`, `en-ejecucion`, `bloqueada` o `en-verificacion`: trabajo empezado. El campo `flujo:` de cada una indica qué flujo seguir al retomarla. En un proyecto individual, si existe la rama `bitacora/<nombre de la bitácora>`, el estado actualizado está en esa rama (regla 006).
    2. Requerimientos en `agents/proyecto/003-requerimientos/` con estado `revisado`: listos para planificar.
    3. Requerimientos con estado `pendiente`: nuevos, por revisar.
    4. Requerimientos con estado `observado`: esperan respuestas del humano.
@@ -59,7 +59,7 @@ agents/
   marco/                     Submódulo, genérico entre ecosistemas. No se modifica desde un ecosistema.
     AGENTS.md                Este archivo.
     README.md                Instalación y actualización del marco.
-    CHANGELOG.md             Cambios de cada versión del marco y cómo migrar en los cambios MAYOR.
+    CHANGELOG.md             Cambios de cada versión del marco y sus notas "Al actualizar".
     VERSION                  Versión del marco que usa el ecosistema.
     001-plantillas/          Plantilla de cada tipo de documento.
     002-reglas/              Normas que todo agente cumple siempre.

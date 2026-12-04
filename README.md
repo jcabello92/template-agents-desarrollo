@@ -179,7 +179,9 @@ En los componentes, cada bitácora trabaja en su propia rama y termina en un PR 
 repositorio afectado, según la [regla 006](002-reglas/006-ramas-y-pr.md). El agente te
 pide aprobación antes de subir las ramas y abrir los PR, y no hace el merge salvo que se
 lo pidas. La documentación de `agents/proyecto/` va directo a la rama principal del
-ecosistema, para que cualquier sesión encuentre el trabajo pendiente.
+ecosistema, para que cualquier sesión encuentre el trabajo pendiente. En un proyecto individual,
+donde documentación y código comparten repositorio, la bitácora se crea en la rama
+principal y sus avances viajan en la rama de la bitácora hasta el merge (ver la regla 006).
 
 ## Actualizar el marco
 
@@ -196,8 +198,8 @@ principal, para no recibir cambios que todavía no se publicaron.
    ```
 
 3. Lee en el `CHANGELOG.md` de la versión nueva las entradas posteriores a la que tenías
-   (`git -C agents/marco show vX.Y.Z:CHANGELOG.md`). Si alguna es un cambio MAYOR, adapta
-   lo que indique.
+   (`git -C agents/marco show vX.Y.Z:CHANGELOG.md`). Aplica las notas "Al actualizar" (o "Cómo migrar") de
+   cada versión: son obligatorias en los cambios MAYOR y recomendadas en los demás.
 4. Cambia el submódulo a la versión nueva:
 
    ```bash
