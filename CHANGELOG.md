@@ -17,6 +17,28 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+- Regla 006: ramas y PR.
+  - En los componentes, cada bitácora trabaja en una rama `bitacora/<id>-<tema>`, con el mismo nombre en todos los componentes afectados.
+  - Hay un PR por repositorio, con link a la bitácora. Subir la rama y abrir el PR requieren la aprobación del humano.
+  - El agente no hace el merge salvo pedido expreso, y el orden de merge respeta las dependencias entre componentes.
+  - La documentación de `agents/proyecto/` va directo a la rama principal del ecosistema.
+  - Si el repositorio de un componente tiene su propia convención, prevalece la del repositorio.
+- Plantilla de bitácora: nueva sección 8 "Ramas y PR" (orden, componente, rama, PR y estado); las secciones siguientes pasan a 9, 10 y 11. El plan indica el orden de merge si afecta a varios componentes, y el checklist de cierre verifica que los PR estén mergeados.
+- Flujos 001 (1.2) y 002 (1.1):
+  - La ejecución crea las ramas y termina abriendo los PR, con la aprobación del humano.
+  - La verificación se hace sobre las ramas.
+  - El cierre mergea los PR en orden, y la bitácora se finaliza con los PR mergeados.
+  - Nueva excepción: si la revisión de un PR pide cambios, se vuelve a ejecución.
+- Perfiles planificador, implementador y verificador (1.2): incorporan las ramas y los PR.
+- Regla 005 (1.4): los commits del plan van en la rama de la bitácora.
+- Plantilla de componente: las ramas de cada bitácora parten de la "Rama principal".
+- README: explica el manejo de ramas y PR.
+
+Al actualizar, las bitácoras en curso pueden seguir como estaban. Para registrar sus ramas
+y PR, agrega la sección "Ramas y PR" antes de "Bloqueos".
+
 ## 1.1.0
 
 - Flujo 002: cambio menor. Es un camino liviano para cambios pequeños y acotados que el humano pide directamente, sin requerimiento ni revisión. Define seis condiciones que deben cumplirse todas; si alguna falla, corresponde el flujo 001.

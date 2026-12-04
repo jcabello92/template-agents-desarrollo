@@ -2,7 +2,7 @@
 tipo: flujo
 id: 001
 nombre: requerimiento-a-implementacion
-version: 1.1
+version: 1.2
 ---
 
 # Flujo: Requerimiento a implementación
@@ -70,9 +70,9 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 | 1 | Captura | Humano | Requerimiento `pendiente` | — |
 | 2 | Revisión | `analista` | Requerimiento `observado` o `revisado` | Sí, si queda `observado` |
 | 3 | Planificación | `planificador` | Requerimiento `planificado` y bitácora `planificada` | Sí: aprobar el plan |
-| 4 | Ejecución | `implementador` | Bitácora `en-ejecucion` | No, salvo bloqueo |
+| 4 | Ejecución | `implementador` | Bitácora `en-ejecucion` | Sí: aprobar que se suban las ramas y se abran los PR |
 | 5 | Verificación | `verificador` | Bitácora `en-verificacion` | No |
-| 6 | Cierre | `verificador` | Bitácora `finalizada` | Sí: aceptar el resultado |
+| 6 | Cierre | `verificador` | Bitácora `finalizada` | Sí: aceptar el resultado y mergear los PR |
 
 ## 7. Detalle de etapas
 
@@ -113,7 +113,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 - **Pasos:**
   1. Crear la bitácora a partir de `XXX-bitacora.md`, con el nombre `YYYYMMDD-HHMMSS-<tema>.md` y `flujo: 001` en el encabezado.
   2. Completar la sección "Origen" con un link relativo al requerimiento, agregar en la sección "Bitácoras" del requerimiento un link de vuelta a la bitácora y marcar el requerimiento como `planificado`.
-  3. Escribir el plan como pasos concretos y verificables, indicando en cada paso el componente en que se ejecuta.
+  3. Escribir el plan como pasos concretos y verificables, indicando en cada paso el componente en que se ejecuta. Si afecta a más de un componente, indicar el orden de merge de los PR (regla 006).
   4. Escribir los criterios de aceptación. Incluir la documentación del producto que deba actualizarse (README, documentación de API, etc.).
   5. Si el plan implica decisiones relevantes, describirlas en el plan. Al aprobar el plan, el humano las aprueba también, y se registran como `aceptada`.
   6. Marcar la bitácora como `planificada`.
@@ -128,24 +128,26 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 - **Entrada:** bitácora `planificada` con el plan aprobado.
 - **Pasos:**
   1. Marcar la bitácora como `en-ejecucion`.
-  2. Ejecutar los pasos del plan en orden.
-  3. Al terminar cada paso, registrar el avance y actualizar el "Punto de retoma".
-  4. Cuando se tome una decisión relevante, crear la decisión en `proyecto/002-decisiones/` en ese momento y enlazarla desde la bitácora. Si la decisión requiere aprobación del humano (ver la plantilla de decisión), queda `propuesta` y la bitácora pasa a `bloqueada` hasta que el humano la apruebe.
-  5. Cuando cambie un contrato, actualizar `proyecto/005-interfaces/` en ese momento.
-  6. Cuando cambie un componente (tecnología, ejecución, relaciones, configuración) o se cree uno nuevo, actualizar `proyecto/001-arquitectura/` y su índice en ese momento.
-  7. Si el plan resulta inviable, registrar el motivo y volver a la etapa 3.
-- **Documenta:** avances, punto de retoma, decisiones, interfaces y arquitectura, a medida que ocurren.
-- **Salida:** todos los pasos del plan ejecutados.
-- **Punto de control humano:** ninguno, salvo que la bitácora quede `bloqueada`.
+  2. Crear la rama de trabajo en cada componente afectado y registrarla en "Ramas y PR" (regla 006).
+  3. Ejecutar los pasos del plan en orden, con commits en esa rama.
+  4. Al terminar cada paso, registrar el avance y actualizar el "Punto de retoma".
+  5. Cuando se tome una decisión relevante, crear la decisión en `proyecto/002-decisiones/` en ese momento y enlazarla desde la bitácora. Si la decisión requiere aprobación del humano (ver la plantilla de decisión), queda `propuesta` y la bitácora pasa a `bloqueada` hasta que el humano la apruebe.
+  6. Cuando cambie un contrato, actualizar `proyecto/005-interfaces/` en ese momento.
+  7. Cuando cambie un componente (tecnología, ejecución, relaciones, configuración) o se cree uno nuevo, actualizar `proyecto/001-arquitectura/` y su índice en ese momento.
+  8. Si el plan resulta inviable, registrar el motivo y volver a la etapa 3.
+  9. Con todos los pasos completos y la aprobación del humano, subir las ramas y abrir un PR por componente afectado. Registrarlos en "Ramas y PR".
+- **Documenta:** avances, punto de retoma, decisiones, interfaces, arquitectura, ramas y PR, a medida que ocurren.
+- **Salida:** todos los pasos del plan ejecutados y un PR abierto por componente afectado.
+- **Punto de control humano:** aprobar que se suban las ramas y se abran los PR. Fuera de eso, ninguno, salvo que la bitácora quede `bloqueada`.
 
 ### Etapa 5: Verificación
 
 - **Objetivo:** comprobar que el resultado cumple los criterios de aceptación.
 - **Perfil:** `verificador`.
-- **Entrada:** bitácora `en-ejecucion` con todos los pasos completados.
+- **Entrada:** bitácora `en-ejecucion` con todos los pasos completados y sus PR abiertos.
 - **Pasos:**
   1. Marcar la bitácora como `en-verificacion`.
-  2. Ejecutar las pruebas que correspondan.
+  2. Ejecutar las pruebas que correspondan sobre la rama de cada componente, y revisar el resultado de la integración continua de cada PR si existe.
   3. Revisar cada criterio de aceptación y registrar si se cumple.
   4. Si algún criterio falla: registrar qué falla y volver a la etapa 4.
 - **Documenta:** el resultado de las pruebas y de cada criterio, en la bitácora.
@@ -163,11 +165,13 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
      - `proyecto/005-interfaces/` refleja lo que realmente quedó implementado.
      - `proyecto/001-arquitectura/` y su índice reflejan lo que realmente quedó implementado.
      - La documentación del producto exigida en los criterios está actualizada.
+     - Cada rama y cada PR están registrados en "Ramas y PR", con el orden de merge.
   2. Completar lo que falte.
   3. Escribir el resumen final en la bitácora.
-  4. Presentar el resultado al humano.
-  5. Con la aceptación del humano, marcar la bitácora como `finalizada`.
-- **Documenta:** el resumen final y lo que se haya completado en el checklist.
+  4. Presentar el resultado al humano, con los PR a mergear y su orden.
+  5. Con la aceptación del humano, mergear los PR en el orden del plan: los mergea el humano, o el agente si el humano se lo pide expresamente (regla 006). Registrar cada merge en "Ramas y PR".
+  6. Con todos los PR mergeados, o con la indicación del humano de cerrar igual, marcar la bitácora como `finalizada`.
+- **Documenta:** el resumen final, lo que se haya completado en el checklist y el estado de cada PR.
 - **Salida:** bitácora `finalizada`.
 - **Punto de control humano:** el humano acepta el resultado. Si no lo acepta, registrar el motivo y volver a la etapa que corresponda.
 
@@ -192,8 +196,9 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 | Una decisión requiere aprobación del humano | Registrarla como `propuesta`, anotar en "Bloqueos" qué se necesita y esperar. Al aprobarse, pasa a `aceptada` | Bitácora `bloqueada`, luego `en-ejecucion` |
 | El plan resulta inviable durante la ejecución | Registrar el motivo y volver a la etapa 3 | Bitácora `planificada` (con plan nuevo) |
 | Un criterio de aceptación falla | Registrar qué falla y volver a la etapa 4 | Bitácora `en-ejecucion` |
+| La revisión de un PR pide cambios | Registrar los comentarios y volver a la etapa 4; los cambios se commitean en la misma rama | Bitácora `en-ejecucion` |
 | El humano no acepta el resultado | Registrar el motivo y volver a la etapa que corresponda | Según la etapa |
-| El humano cancela el trabajo | Registrar el motivo en la bitácora y preguntar al humano si el requerimiento se volverá a planificar o se descarta | Bitácora `cancelada`; requerimiento `revisado` (se vuelve a planificar) o `descartado` |
+| El humano cancela el trabajo | Registrar el motivo en la bitácora, cerrar sin merge los PR abiertos (con la aprobación del humano) y preguntar al humano si el requerimiento se volverá a planificar o se descarta | Bitácora `cancelada`; requerimiento `revisado` (se vuelve a planificar) o `descartado` |
 
 ## 10. Referencias
 
@@ -205,3 +210,4 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 - [Plantilla de interfaz de tercero](../001-plantillas/XXX-interfaz-tercero.md)
 - [Plantilla de componente](../001-plantillas/XXX-componente.md)
 - [Índice de arquitectura](../../proyecto/001-arquitectura/000-indice.md)
+- [Regla 006: Ramas y PR](../002-reglas/006-ramas-y-pr.md)

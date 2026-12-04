@@ -175,6 +175,12 @@ La documentación de `agents/proyecto/` se commitea en el repositorio del ecosis
 código en el repositorio de cada componente, según la
 [regla 005](002-reglas/005-commits.md).
 
+En los componentes, cada bitácora trabaja en su propia rama y termina en un PR por
+repositorio afectado, según la [regla 006](002-reglas/006-ramas-y-pr.md). El agente te
+pide aprobación antes de subir las ramas y abrir los PR, y no hace el merge salvo que se
+lo pidas. La documentación de `agents/proyecto/` va directo a la rama principal del
+ecosistema, para que cualquier sesión encuentre el trabajo pendiente.
+
 ## Actualizar el marco
 
 Cada versión publicada del marco tiene un tag `vX.Y.Z` (ver la

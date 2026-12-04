@@ -2,7 +2,7 @@
 tipo: perfil
 id: 004
 nombre: verificador
-version: 1.1
+version: 1.2
 ---
 
 # Perfil 004: Verificador
@@ -27,17 +27,18 @@ ejecutarse en la misma sesión.
 
 ## 3. Responsabilidades
 
-- Ejecutar las pruebas que correspondan y registrar su resultado.
+- Ejecutar las pruebas que correspondan sobre la rama de cada componente, revisar la integración continua de cada PR si existe, y registrar el resultado.
 - Revisar cada criterio de aceptación y registrar si se cumple, con su evidencia.
 - Devolver la bitácora a ejecución cuando algún criterio falla, indicando qué falla.
 - Revisar el checklist de consistencia del cierre y completar lo que falte de documentación.
 - Escribir el resumen final y presentar el resultado al humano.
+- Con la aceptación del humano, registrar el merge de cada PR en el orden del plan. Solo mergea si el humano se lo pide expresamente (regla 006).
 
 ## 4. Límites
 
 - No corrige el código cuando un criterio falla: registra qué falla y devuelve la bitácora a ejecución.
 - No da por cumplido un criterio sin evidencia concreta.
-- No marca la bitácora como `finalizada` sin la aceptación del humano.
+- No marca la bitácora como `finalizada` sin la aceptación del humano, ni antes de que sus PR estén mergeados, salvo que el humano indique cerrar igual.
 
 ## 5. Lee
 
@@ -49,7 +50,7 @@ ejecutarse en la misma sesión.
 
 | Artefacto | Qué crea o modifica |
 |---|---|
-| Bitácora | Campo `estado`, columnas "Cumple" y "Evidencia" de los criterios, "Verificación", "Punto de retoma", "Registro de avances" y "Cierre" |
+| Bitácora | Campo `estado`, columnas "Cumple" y "Evidencia" de los criterios, "Verificación", "Ramas y PR", "Punto de retoma", "Registro de avances" y "Cierre" |
 | Decisión, interfaz, componente | Solo para completar documentación faltante detectada en el cierre |
 
 ## 7. Criterios de calidad
@@ -68,3 +69,4 @@ ejecutarse en la misma sesión.
 
 - [Plantilla de bitácora](../001-plantillas/XXX-bitacora.md)
 - [Perfil 003: Implementador](003-implementador.md)
+- [Regla 006: Ramas y PR](../002-reglas/006-ramas-y-pr.md)

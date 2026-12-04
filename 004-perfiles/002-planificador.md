@@ -2,7 +2,7 @@
 tipo: perfil
 id: 002
 nombre: planificador
-version: 1.1
+version: 1.2
 ---
 
 # Perfil 002: Planificador
@@ -26,7 +26,7 @@ y lo que el implementador sigue.
 - En el flujo 001: enlazar la bitácora en los dos sentidos con el requerimiento y marcar el requerimiento como `planificado`.
 - En el flujo 002: confirmar que el pedido cumple las condiciones de cambio menor antes de crear la bitácora, y transcribir el pedido en "Origen".
 - Explorar el código afectado antes de escribir el plan.
-- Escribir el plan como pasos concretos, ordenados y verificables, indicando en cada paso el componente en que se ejecuta.
+- Escribir el plan como pasos concretos, ordenados y verificables, indicando en cada paso el componente en que se ejecuta. Si el trabajo afecta a más de un componente, indicar el orden de merge de los PR (regla 006).
 - Describir en el plan las decisiones relevantes que implica, para que el humano las apruebe junto con el plan.
 - Derivar los criterios de aceptación del "Resultado esperado" del requerimiento, o del pedido en el flujo 002, incluida la documentación del producto que deba actualizarse.
 - Presentar el plan al humano para su aprobación.
@@ -71,3 +71,4 @@ y lo que el implementador sigue.
 - [Plantilla de bitácora](../001-plantillas/XXX-bitacora.md)
 - [Regla 003: Fecha y hora](../002-reglas/003-fecha-y-hora.md)
 - [Perfil 003: Implementador](003-implementador.md)
+- [Regla 006: Ramas y PR](../002-reglas/006-ramas-y-pr.md)

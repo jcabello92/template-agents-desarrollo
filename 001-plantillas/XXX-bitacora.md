@@ -46,6 +46,8 @@ sesión u otro agente continúe sin leer el resto de la bitácora.
 <!--
 Pasos concretos y verificables. Se marcan con [x] a medida que se completan.
 Cada paso indica entre corchetes el componente en que se ejecuta.
+Si el trabajo afecta a más de un componente, el plan indica el orden de merge de los PR
+(regla 006).
 Si el plan implica decisiones relevantes, se describen aquí: al aprobar el plan, el
 humano las aprueba también.
 El humano aprueba este plan antes de pasar a ejecución.
@@ -94,7 +96,19 @@ interfaces creadas o modificadas en proyecto/005-interfaces/.
 - <[Componente](../001-arquitectura/NNN-categoria/NNN-componente.md)>
 - <[Interfaz](../005-interfaces/NNN-tipo/NNN-nombre.md)>
 
-## 8. Bloqueos
+## 8. Ramas y PR
+
+<!--
+Una fila por cada componente afectado, según la regla 006. La rama se llama
+bitacora/<id>-<tema>, igual en todos los componentes. El "Orden" es el orden de merge
+indicado en el plan. Estados del PR: sin-pr, abierto, mergeado, cerrado.
+-->
+
+| Orden | Componente | Rama | PR | Estado |
+|---|---|---|---|---|
+| 1 | <componente> | `bitacora/<YYYYMMDD-HHMMSS>-<tema>` | <link al PR> | `<estado>` |
+
+## 9. Bloqueos
 
 <!--
 Se completa cuando la bitácora queda `bloqueada`: qué se necesita del humano y por qué.
@@ -105,13 +119,13 @@ Al resolverse, se registra la respuesta y no se borra la entrada.
 |---|---|---|
 | <YYYYMMDD-HHMMSS> | <pregunta o acción requerida> | <respuesta del humano> |
 
-## 9. Verificación
+## 10. Verificación
 
 <!-- Pruebas ejecutadas y su resultado. El detalle por criterio va en la sección 4. -->
 
 - <prueba ejecutada>: <resultado>
 
-## 10. Cierre
+## 11. Cierre
 
 ### Checklist de consistencia
 
@@ -119,6 +133,7 @@ Al resolverse, se registra la respuesta y no se borra la entrada.
 - [ ] `proyecto/005-interfaces/` refleja lo que realmente quedó implementado.
 - [ ] `proyecto/001-arquitectura/` y su índice reflejan lo que realmente quedó implementado.
 - [ ] La documentación del producto exigida en los criterios está actualizada.
+- [ ] Los PR de la sección 8 están mergeados en el orden indicado, o el humano indicó otra cosa.
 
 ### Resumen final
 

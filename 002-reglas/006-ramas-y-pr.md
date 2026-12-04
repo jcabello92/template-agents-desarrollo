@@ -1,0 +1,99 @@
+---
+tipo: regla
+id: 006
+nombre: ramas-y-pr
+version: 1.0
+---
+
+# Regla 006: Ramas y PR
+
+## 1. Propósito
+
+Que el trabajo de cada bitácora llegue a la rama principal de cada componente de forma
+revisable y en un orden seguro, y que desde la bitácora se pueda saber en qué rama y en
+qué PR está cada cambio. En un ecosistema, un mismo trabajo puede tocar varios
+repositorios: esta regla define cómo coordinarlos.
+
+## 2. Regla
+
+- En el repositorio de un componente, el agente no debe commitear directamente en la rama principal: cada bitácora trabaja en su propia rama.
+- La rama se llama `bitacora/<id-de-la-bitacora>-<tema>`, igual que el archivo de la bitácora sin `.md`, y debe partir de la rama principal actualizada del componente.
+- Si la bitácora afecta a varios componentes, la rama debe tener el mismo nombre en todos.
+- Al terminar la ejecución, se debe abrir un PR por cada repositorio afectado, con link a la bitácora. Subir la rama y abrir el PR requieren la aprobación del humano (regla 005).
+- El agente no debe hacer el merge de un PR, salvo que el humano se lo pida expresamente para ese PR.
+- Si hay varios PR, el orden de merge debe respetar las dependencias: primero el componente que ofrece un contrato, después los que lo consumen.
+- Cada rama y cada PR deben registrarse en la sección "Ramas y PR" de la bitácora, con su estado.
+- El agente no debe reescribir el historial de una rama ya subida (`push --force`, `rebase`) sin la aprobación del humano.
+- La documentación de `agents/proyecto/` se commitea directamente en la rama principal del repositorio del ecosistema, sin ramas ni PR.
+- Si el repositorio de un componente ya tiene su propia convención de ramas o PR, se sigue la del repositorio y se informa al humano.
+
+## 3. Detalle
+
+### Por qué la documentación va directo a la rama principal
+
+Al iniciar una sesión, el agente busca el trabajo pendiente en `agents/proyecto/`. Si una
+bitácora viviera en una rama, una sesión nueva no la encontraría y el trabajo no se
+podría retomar. Por eso el estado del trabajo siempre está en la rama principal del
+repositorio del ecosistema, aunque el código esté en una rama del componente.
+
+### Ciclo de una rama
+
+| Momento | Qué se hace | Quién |
+|---|---|---|
+| Inicio de la ejecución | Crear la rama en cada componente afectado, desde su rama principal actualizada | Agente |
+| Durante la ejecución | Commits en la rama, según la regla 005 | Agente |
+| Fin de la ejecución | Subir la rama y abrir el PR en cada repositorio afectado | Agente, con aprobación del humano |
+| Verificación | Verificar sobre la rama, incluido el resultado de la integración continua si existe | Agente |
+| Revisión del PR | Si hay comentarios que requieren cambios, la bitácora vuelve a ejecución y los cambios se commitean en la misma rama | Humano y agente |
+| Cierre | Merge de cada PR en el orden indicado en el plan | Humano, o el agente si el humano se lo pide |
+| Después del merge | Borrar la rama, salvo que el repositorio indique otra cosa | Humano o agente |
+
+La rama principal de cada componente está en su documento de arquitectura (sección
+"Ubicación", campo "Rama principal").
+
+### Contenido del PR
+
+- **Título:** en el formato de la regla 005, resumiendo el cambio (`feat(auth): agrega inicio de sesión con Google`).
+- **Descripción:**
+  - El id de la bitácora y su ruta en el repositorio del ecosistema (o su URL, si el repositorio está publicado).
+  - Un resumen de lo que cambia en este componente.
+  - Los criterios de aceptación que corresponden a este componente.
+  - Si hay PR relacionados en otros repositorios: su link y el orden de merge.
+
+### Varios repositorios
+
+- El planificador indica en el plan el orden de merge cuando el trabajo afecta a más de un componente.
+- Si un componente consume un contrato que todavía no está mergeado, su PR se deja como borrador, o se indica en la descripción que depende del otro.
+- Si un cambio de contrato rompe la compatibilidad, el plan debe contemplar cómo evitar que un componente quede roto entre un merge y el siguiente (por ejemplo, mantener temporalmente las dos versiones del contrato).
+
+### Estados de un PR en la bitácora
+
+| Estado | Significado |
+|---|---|
+| `sin-pr` | La rama existe, pero todavía no tiene PR |
+| `abierto` | El PR está abierto, esperando revisión o merge |
+| `mergeado` | El PR se integró a la rama principal |
+| `cerrado` | El PR se cerró sin merge; el motivo queda en el registro de avances |
+
+## 4. Ejemplos
+
+| Correcto | Incorrecto |
+|---|---|
+| Rama `bitacora/20261204-153012-login-con-google` en `service/auth` y en `app/web` | Commits del plan directamente en `main` del componente |
+| PR de `service/auth` mergeado antes que el de `app/web`, que consume su nuevo endpoint | Mergear primero el consumidor, dejando la app web llamando a un endpoint que no existe |
+| La bitácora de `agents/proyecto/` commiteada en `main` del repositorio del ecosistema | La bitácora en una rama del repositorio del ecosistema, invisible para una sesión nueva |
+| El agente abre el PR después de que el humano aprueba subir la rama | El agente sube la rama y mergea el PR por su cuenta |
+
+## 5. Excepciones
+
+- Si el repositorio de un componente tiene su propia convención (por ejemplo, git flow con rama `develop`, o nombres de rama obligatorios), se sigue la del repositorio y se informa al humano.
+- Si el repositorio no tiene remoto, no hay PR: se trabaja igual en una rama, el humano la revisa localmente y aprueba el merge.
+- Si el humano indica expresamente que un cambio se haga en la rama principal (por ejemplo, en un repositorio personal sin revisión), se registra esa indicación en la bitácora.
+
+## 6. Referencias
+
+- [Regla 005: Commits](005-commits.md)
+- [Flujo 001: Requerimiento a implementación](../003-flujos/001-requerimiento-a-implementacion.md)
+- [Flujo 002: Cambio menor](../003-flujos/002-cambio-menor.md)
+- [Plantilla de bitácora](../001-plantillas/XXX-bitacora.md)
+- [Plantilla de componente](../001-plantillas/XXX-componente.md)
