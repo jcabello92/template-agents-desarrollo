@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.0
+version: 1.1
 ---
 
 # Regla 005: Commits
@@ -23,6 +23,7 @@ saber, a partir de los commits, qué tipo de versión corresponde publicar.
 - El idioma de la descripción sigue la regla 001: la convención del repositorio, o la que indique el humano.
 - Nunca debe incluir credenciales, tokens, claves ni archivos con secretos.
 - El agente no debe hacer push sin la aprobación del humano.
+- Cada cambio se commitea en el repositorio al que pertenece: la documentación de `agents/proyecto/` en el repositorio del ecosistema, y el código en el repositorio de su componente.
 
 ## 3. Detalle
 
@@ -39,6 +40,18 @@ saber, a partir de los commits, qué tipo de versión corresponde publicar.
 | `build` | Cambia dependencias, la compilación o las imágenes de contenedor |
 | `ci` | Cambia la integración o el despliegue continuo |
 | `chore` | Mantenimiento que no encaja en los anteriores (configuración, versión, limpieza) |
+
+### Repositorio de cada commit
+
+| Qué cambia | Repositorio |
+|---|---|
+| `agents/proyecto/` (requerimientos, bitácoras, decisiones, arquitectura, interfaces, extensiones) | El del ecosistema |
+| La versión del marco que usa el ecosistema (puntero del submódulo `agents/marco`) | El del ecosistema |
+| El código de un componente | El del componente |
+| El marco mismo | El de la plantilla, nunca desde un ecosistema |
+
+Un paso del plan que toca varios repositorios genera un commit en cada uno, todos con la
+misma línea `Bitácora:`.
 
 ### Alcance
 

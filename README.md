@@ -12,67 +12,129 @@ ecosistema de un solo componente, y se instala igual.
 
 ## Estructura
 
+Este repositorio es el **marco**: lo genérico entre ecosistemas.
+
 ```
-agents/
-  AGENTS.md        Punto de entrada para los agentes: qué leer y en qué orden.
-  CLAUDE.md        Importa AGENTS.md para Claude Code.
-  GEMINI.md        Importa AGENTS.md para Gemini CLI.
-  CHANGELOG.md     Cambios de cada versión del marco.
-  marco/           Genérico entre ecosistemas: plantillas, reglas, flujos y perfiles.
-  proyecto/        Lo propio de cada ecosistema: arquitectura, requerimientos, bitácoras, etc.
+AGENTS.md              Punto de entrada para los agentes: qué leer y en qué orden.
+README.md              Este archivo.
+CHANGELOG.md           Cambios de cada versión del marco.
+VERSION                Versión vigente del marco.
+001-plantillas/        Plantilla de cada tipo de documento.
+002-reglas/            Normas que todo agente cumple siempre.
+003-flujos/            Procesos paso a paso.
+004-perfiles/          Roles que asume un agente en cada etapa de un flujo.
+005-proyecto-inicial/  Esqueleto de agents/proyecto/, para copiar al instalar.
 ```
+
+En un ecosistema, el marco se incorpora como submódulo en `agents/marco/`, y lo propio
+del ecosistema vive en `agents/proyecto/`, versionado en el repositorio del ecosistema:
+
+```
+<ecosistema>/                 repositorio del ecosistema
+  AGENTS.md  CLAUDE.md  GEMINI.md   punteros a agents/marco/AGENTS.md
+  .gitignore                  excluye las carpetas de los componentes
+  agents/
+    marco/                    submódulo: este repositorio
+    proyecto/                 copia de 005-proyecto-inicial/, propia del ecosistema
+  app/  service/  infra/      (ejemplo) los componentes, cada uno con su repositorio
+```
+
+Así, la documentación del ecosistema no se mezcla con el marco, cada commit del ecosistema
+fija qué versión del marco usa, y actualizar el marco no genera conflictos con lo propio.
+
+Los links entre documentos están escritos para esa estructura instalada: dentro de este
+repositorio, los que apuntan a `proyecto/` no se resuelven.
 
 El detalle de cada carpeta está en [AGENTS.md](AGENTS.md).
 
 ## Instalación
 
-La plantilla se clona en una carpeta `agents/` en la raíz del ecosistema:
+Todos los comandos se ejecutan desde la raíz del ecosistema. Si es un proyecto individual,
+desde la raíz de su repositorio.
 
-```
-<ecosistema>/
-  AGENTS.md              puntero a agents/AGENTS.md
-  CLAUDE.md              puntero a agents/AGENTS.md
-  GEMINI.md              puntero a agents/AGENTS.md
-  agents/                esta plantilla
-  app/  service/  infra/ (ejemplo) los componentes, cada uno con su repositorio
-```
-
-1. **Clona la plantilla** desde la raíz del ecosistema, **con el nombre `agents`**:
+1. **Asegura que la raíz sea un repositorio git.** En un proyecto individual ya lo es. En
+   un ecosistema nuevo:
 
    ```bash
-   git clone <url-del-repositorio> agents
+   git init
    ```
 
-   Si es un proyecto individual (un solo repositorio), clónala en la raíz de ese
-   repositorio.
+2. **Agrega el marco como submódulo** en `agents/marco/`:
 
-2. **Crea los archivos de entrada** en la raíz. Las herramientas de IA los buscan ahí,
-   no dentro de `agents/`. Son solo punteros a `agents/AGENTS.md`, así que no hay que
-   actualizarlos cuando cambia el marco.
+   ```bash
+   git submodule add <url-de-la-plantilla> agents/marco
+   ```
+
+3. **Crea `agents/proyecto/`** a partir del esqueleto. Se copia una sola vez; desde ahí es
+   del ecosistema:
 
    Bash:
 
    ```bash
-   echo "Lee y sigue las instrucciones de agents/AGENTS.md." >> AGENTS.md
-   echo "@agents/AGENTS.md" >> CLAUDE.md
-   echo "@agents/AGENTS.md" >> GEMINI.md
+   cp -r agents/marco/005-proyecto-inicial agents/proyecto
    ```
 
    PowerShell:
 
    ```powershell
-   Add-Content -Path AGENTS.md -Value "Lee y sigue las instrucciones de agents/AGENTS.md." -Encoding utf8
-   Add-Content -Path CLAUDE.md -Value "@agents/AGENTS.md" -Encoding utf8
-   Add-Content -Path GEMINI.md -Value "@agents/AGENTS.md" -Encoding utf8
+   Copy-Item -Recurse agents/marco/005-proyecto-inicial agents/proyecto
    ```
 
-   Los comandos agregan la línea al final, así que sirven tanto si los archivos no
+4. **Crea los archivos de entrada** en la raíz. Las herramientas de IA los buscan ahí. Son
+   solo punteros a `agents/marco/AGENTS.md`, así que no hay que actualizarlos cuando
+   cambia el marco.
+
+   Bash:
+
+   ```bash
+   printf '%s\n' "Lee y sigue las instrucciones de agents/marco/AGENTS.md." >> AGENTS.md
+   printf '%s\n' "@agents/marco/AGENTS.md" >> CLAUDE.md
+   printf '%s\n' "@agents/marco/AGENTS.md" >> GEMINI.md
+   for f in AGENTS.md CLAUDE.md GEMINI.md; do
+     printf '%s\n' 'Si agents/marco/ está vacía, ejecuta primero `git submodule update --init`.' >> "$f"
+   done
+   ```
+
+   PowerShell:
+
+   ```powershell
+   Add-Content -Path AGENTS.md -Value 'Lee y sigue las instrucciones de agents/marco/AGENTS.md.' -Encoding utf8
+   Add-Content -Path CLAUDE.md -Value '@agents/marco/AGENTS.md' -Encoding utf8
+   Add-Content -Path GEMINI.md -Value '@agents/marco/AGENTS.md' -Encoding utf8
+   foreach ($f in 'AGENTS.md', 'CLAUDE.md', 'GEMINI.md') {
+     Add-Content -Path $f -Value 'Si agents/marco/ está vacía, ejecuta primero `git submodule update --init`.' -Encoding utf8
+   }
+   ```
+
+   Los comandos agregan las líneas al final, así que sirven tanto si los archivos no
    existen como si ya hay otros.
 
-3. **Documenta la arquitectura**: completa
+5. **Excluye los componentes** del repositorio del ecosistema: cada uno tiene su propio
+   repositorio. Agrega sus carpetas al `.gitignore` de la raíz, por ejemplo:
+
+   ```
+   app/
+   service/
+   infra/
+   ```
+
+   En un proyecto individual no hace falta: el componente es el propio repositorio.
+
+6. **Documenta la arquitectura**: completa
    `agents/proyecto/001-arquitectura/000-indice.md` y crea un documento por componente
-   con la [plantilla de componente](marco/001-plantillas/XXX-componente.md). Es lo que
+   con la [plantilla de componente](001-plantillas/XXX-componente.md). Es lo que
    permite a los agentes saber qué existe y dónde está.
+
+7. **Haz commit** en el repositorio del ecosistema: incluye `.gitmodules`, `agents/marco`
+   (el puntero del submódulo), `agents/proyecto/` y los archivos de entrada.
+
+Quien clone después el ecosistema debe traer también el submódulo:
+
+```bash
+git clone --recurse-submodules <url-del-ecosistema>
+```
+
+Si ya lo clonó sin esa opción, `git submodule update --init` trae el marco.
 
 **Abre siempre las sesiones de los agentes desde la raíz del ecosistema.** Si abres una
 sesión dentro de la carpeta de un componente, que es su propio repositorio, algunas
@@ -80,10 +142,10 @@ herramientas no verán el `AGENTS.md` de la raíz.
 
 ## Uso
 
-El ciclo normal es el del [flujo 001](marco/003-flujos/001-requerimiento-a-implementacion.md):
+El ciclo normal es el del [flujo 001](003-flujos/001-requerimiento-a-implementacion.md):
 
 1. Escribe un requerimiento en `agents/proyecto/003-requerimientos/`, a partir de la
-   [plantilla de requerimiento](marco/001-plantillas/XXX-requerimiento.md), con estado `pendiente`.
+   [plantilla de requerimiento](001-plantillas/XXX-requerimiento.md), con estado `pendiente`.
 2. Pídele al agente que lo revise. Identifica los componentes afectados y, si tiene
    dudas, las deja en el requerimiento para que las respondas.
 3. El agente crea una bitácora con el plan. Revísalo y apruébalo.
@@ -92,33 +154,33 @@ El ciclo normal es el del [flujo 001](marco/003-flujos/001-requerimiento-a-imple
 En cualquier momento puedes iniciar una sesión nueva, o cambiar de agente: lo primero
 que hace es buscar las bitácoras pendientes y retomar desde su "Punto de retoma".
 
+La documentación de `agents/proyecto/` se commitea en el repositorio del ecosistema, y el
+código en el repositorio de cada componente, según la
+[regla 005](002-reglas/005-commits.md).
+
 ## Actualizar el marco
 
 1. Revisa en `agents/marco/VERSION` qué versión tiene el ecosistema.
 2. Trae la versión nueva de la plantilla:
 
    ```bash
-   cd agents
-   git pull
+   git submodule update --remote agents/marco
    ```
 
-3. Lee en `agents/CHANGELOG.md` las entradas posteriores a la versión que tenías. Si
-   alguna es un cambio MAYOR, adapta lo que indique.
+3. Lee en `agents/marco/CHANGELOG.md` las entradas posteriores a la versión que tenías.
+   Si alguna es un cambio MAYOR, adapta lo que indique.
+4. Haz commit en el repositorio del ecosistema: así queda fijada la nueva versión del
+   marco.
 
-Si `agents/marco/` se modificó localmente, habrá conflictos al actualizar: por eso las
-adaptaciones van siempre en extensiones.
+Los cambios de una versión nueva en `005-proyecto-inicial/` no llegan solos a
+`agents/proyecto/`: si hace falta aplicarlos, el CHANGELOG lo indica.
 
 ## Adaptar el marco a un ecosistema
 
 `agents/marco/` no se modifica desde un ecosistema. Lo que se agregue o cambie va en
 `agents/proyecto/006-extensiones/`, según la
-[regla 004](marco/002-reglas/004-extensiones.md).
+[regla 004](002-reglas/004-extensiones.md). Si se modifica el submódulo, git lo muestra
+como un cambio pendiente en `agents/marco`, y la próxima actualización puede fallar.
 
 Los cambios que deban servir para todos los ecosistemas se hacen en el repositorio de la
 plantilla.
-
-## Pendiente
-
-- **Versionado de `agents/proyecto/`:** el clon de `agents/` apunta al repositorio de la
-  plantilla, así que la documentación propia del ecosistema no debe subirse ahí. Falta
-  definir dónde se versiona, junto con los repositorios de código e infraestructura.

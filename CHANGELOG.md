@@ -1,7 +1,7 @@
 # Cambios del marco
 
 Registro de los cambios de la plantilla, de la versión más reciente a la más antigua.
-La versión vigente está en [marco/VERSION](marco/VERSION).
+La versión vigente está en [VERSION](VERSION).
 
 Cada versión sigue el formato `MAYOR.MENOR.PARCHE`:
 
@@ -10,9 +10,43 @@ Cada versión sigue el formato `MAYOR.MENOR.PARCHE`:
 - **PARCHE:** correcciones y aclaraciones que no cambian el comportamiento.
 
 El incremento de cada versión se determina a partir de los tipos de commit, según la
-[regla 005](marco/002-reglas/005-commits.md).
+[regla 005](002-reglas/005-commits.md).
 
 Al actualizar un ecosistema, revisa las entradas posteriores a la versión que tenía.
+
+## 1.0.0
+
+**Cambio MAYOR:** el marco se instala como submódulo y la documentación del ecosistema se
+versiona en el repositorio del ecosistema.
+
+- La raíz del ecosistema es un repositorio git propio. Lo que antes era la carpeta `marco/` de la plantilla ahora es la raíz de este repositorio, y se incorpora al ecosistema como submódulo en `agents/marco/`.
+- `proyecto/` deja de estar en la plantilla. Su esqueleto está en `005-proyecto-inicial/` y se copia una sola vez a `agents/proyecto/`, que se versiona en el repositorio del ecosistema. Así, actualizar el marco ya no genera conflictos con los índices del ecosistema.
+- `AGENTS.md`, `README.md`, `CHANGELOG.md` y `VERSION` pasan a `agents/marco/`. Los archivos de entrada de la raíz apuntan ahora a `agents/marco/AGENTS.md`.
+- Se eliminan `CLAUDE.md` y `GEMINI.md` de la plantilla: los de la raíz del ecosistema bastan.
+- Los links de `AGENTS.md` pasan a ser relativos a su ubicación en `agents/marco/`.
+- Regla 002 (1.1): se listan los archivos de entrada del marco y del ecosistema, y los archivos de configuración de git.
+- Regla 004 (1.1): el marco es un submódulo; un cambio local en él se informa al humano.
+- Regla 005 (1.1): qué se commitea en cada repositorio (ecosistema, componente o plantilla).
+- Plantilla de componente: la carpeta del componente se excluye en el `.gitignore` del ecosistema.
+- Índice de arquitectura inicial: el ejemplo de organización de carpetas incluye `agents/`.
+
+### Cómo migrar desde 0.1.0
+
+Desde la raíz del ecosistema:
+
+1. Si la raíz todavía no es un repositorio git, ejecuta `git init`.
+2. Verifica con `git -C agents status` que el marco no tenga cambios locales: si los tiene, pásalos antes a extensiones.
+3. Saca la documentación del ecosistema del clon anterior: mueve `agents/proyecto/` a una carpeta temporal fuera de `agents/`, por ejemplo `proyecto-temporal/`.
+4. Borra la carpeta `agents/` (el clon anterior de la plantilla).
+5. Agrega el marco como submódulo: `git submodule add <url-de-la-plantilla> agents/marco`.
+6. Mueve la carpeta temporal a `agents/proyecto/`.
+7. En `AGENTS.md`, `CLAUDE.md` y `GEMINI.md` de la raíz, reemplaza `agents/AGENTS.md` por `agents/marco/AGENTS.md` y agrega la línea ``Si agents/marco/ está vacía, ejecuta primero `git submodule update --init`.``
+8. Agrega al `.gitignore` de la raíz las carpetas de los componentes.
+9. En `agents/proyecto/001-arquitectura/000-indice.md`, si la sección "Organización de carpetas" está completa, agrega la carpeta `agents/`.
+10. Haz commit en el repositorio del ecosistema.
+
+El historial que `agents/proyecto/` haya tenido en el clon anterior no se traslada. Si
+hace falta conservarlo, guarda una copia de ese clon antes del paso 4.
 
 ## 0.1.0
 

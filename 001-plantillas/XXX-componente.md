@@ -51,7 +51,7 @@ Estados:
 ## 3. Ubicación
 
 - **Repositorio:** <URL del repositorio>
-- **Carpeta en el ecosistema:** <ruta desde la raíz del ecosistema, por ejemplo service/pagos>
+- **Carpeta en el ecosistema:** <ruta desde la raíz del ecosistema, por ejemplo service/pagos; debe estar excluida en el .gitignore del repositorio del ecosistema>
 - **Rama principal:** <main>
 
 ## 4. Ejecución

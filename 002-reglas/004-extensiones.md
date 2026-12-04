@@ -2,7 +2,7 @@
 tipo: regla
 id: 004
 nombre: extensiones
-version: 1.0
+version: 1.1
 ---
 
 # Regla 004: Extensiones
@@ -24,6 +24,12 @@ ecosistema agregue o reemplace reglas, perfiles, flujos o plantillas sin modific
 - Toda extensión nueva debe registrarse en el índice.
 
 ## 3. Detalle
+
+### El marco es un submódulo
+
+En el ecosistema, `marco/` es un submódulo git que apunta al repositorio de la plantilla.
+Un cambio local en él aparece en git como modificación del submódulo `agents/marco`: si el
+agente lo detecta, debe avisar al humano en vez de commitearlo.
 
 ### Estructura
 

@@ -6,8 +6,14 @@ infraestructura), cada uno en su propio repositorio; un proyecto individual es u
 ecosistema de un solo componente. Este archivo es el punto de entrada: indica qué leer y
 en qué orden.
 
-Todas las rutas de este archivo son relativas a la raíz del ecosistema, que es también
-donde se abre la sesión del agente.
+Las rutas que aparecen como texto en este archivo son relativas a la raíz del ecosistema,
+que es también donde se abre la sesión del agente. Los links son relativos a este archivo,
+que está en `agents/marco/`.
+
+La raíz del ecosistema es un repositorio git propio, distinto del de cada componente:
+
+- `agents/marco/` es un submódulo que apunta al repositorio de la plantilla del marco.
+- `agents/proyecto/` se versiona en el repositorio del ecosistema.
 
 ## Al iniciar cada sesión
 
@@ -46,12 +52,17 @@ Select-String -Path agents/proyecto/003-requerimientos/*.md -Pattern '^estado: (
 
 ```
 agents/
-  marco/                     Genérico entre ecosistemas. No se modifica desde un ecosistema.
+  marco/                     Submódulo, genérico entre ecosistemas. No se modifica desde un ecosistema.
+    AGENTS.md                Este archivo.
+    README.md                Instalación, actualización y migración del marco.
+    CHANGELOG.md             Cambios de cada versión del marco.
+    VERSION                  Versión del marco que usa el ecosistema.
     001-plantillas/          Plantilla de cada tipo de documento.
     002-reglas/              Normas que todo agente cumple siempre.
     003-flujos/              Procesos paso a paso.
     004-perfiles/            Roles que asume un agente en cada etapa de un flujo.
-  proyecto/                  Lo propio de este ecosistema.
+    005-proyecto-inicial/    Esqueleto de proyecto/, solo para copiar al instalar. No se edita.
+  proyecto/                  Lo propio de este ecosistema. Se versiona en el repositorio del ecosistema.
     001-arquitectura/        Componentes del ecosistema y cómo se relacionan.
       001-aplicaciones/      Lo que usa una persona: web, mobile, desktop.
       002-servicios/         Backend: APIs, microservicios, workers.
@@ -66,13 +77,16 @@ agents/
 ```
 
 El código de cada componente está en su propio repositorio, en la carpeta que indica su
-documento de arquitectura.
+documento de arquitectura. El repositorio del ecosistema ignora esas carpetas.
+
+Los cambios de `agents/proyecto/` se commitean en el repositorio del ecosistema, y los de
+código en el repositorio de su componente (ver la regla 005).
 
 ## Flujos
 
 | Flujo | Cuándo se usa |
 |---|---|
-| [001: Requerimiento a implementación](agents/marco/003-flujos/001-requerimiento-a-implementacion.md) | Hay un requerimiento en `agents/proyecto/003-requerimientos/` por implementar |
+| [001: Requerimiento a implementación](003-flujos/001-requerimiento-a-implementacion.md) | Hay un requerimiento en `agents/proyecto/003-requerimientos/` por implementar |
 
 Si la tarea no corresponde a ningún flujo, decirlo y preguntar al humano cómo proceder.
 No inventar un flujo.
@@ -81,14 +95,14 @@ No inventar un flujo.
 
 | Perfil | Etapa del flujo 001 |
 |---|---|
-| [Analista](agents/marco/004-perfiles/001-analista.md) | 2. Revisión |
-| [Planificador](agents/marco/004-perfiles/002-planificador.md) | 3. Planificación |
-| [Implementador](agents/marco/004-perfiles/003-implementador.md) | 4. Ejecución |
-| [Verificador](agents/marco/004-perfiles/004-verificador.md) | 5. Verificación y 6. Cierre |
+| [Analista](004-perfiles/001-analista.md) | 2. Revisión |
+| [Planificador](004-perfiles/002-planificador.md) | 3. Planificación |
+| [Implementador](004-perfiles/003-implementador.md) | 4. Ejecución |
+| [Verificador](004-perfiles/004-verificador.md) | 5. Verificación y 6. Cierre |
 
 ## Principios
 
 - **Documentar en el momento**, no al final: una sesión puede cortarse en cualquier momento.
 - **El estado vive en el encabezado** de cada documento (campo `estado:`).
 - **Ante la duda, preguntar** al humano en vez de suponer.
-- **No modificar `agents/marco/`** desde un ecosistema: usar extensiones.
+- **No modificar `agents/marco/`** desde un ecosistema: usar extensiones. Si git muestra cambios dentro del submódulo, avisar al humano.

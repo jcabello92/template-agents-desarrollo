@@ -2,7 +2,7 @@
 tipo: regla
 id: 002
 nombre: nombres-de-archivos
-version: 1.0
+version: 1.1
 ---
 
 # Regla 002: Nombres de archivos
@@ -64,7 +64,8 @@ cualquier sistema operativo, y que el nombre indique de qué tipo es cada docume
 
 ## 5. Excepciones
 
-- Los archivos de entrada de la raíz mantienen su nombre convencional: `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`.
+- Los archivos de entrada mantienen su nombre convencional: `AGENTS.md`, `CLAUDE.md` y `GEMINI.md` en la raíz del ecosistema; `AGENTS.md`, `README.md`, `CHANGELOG.md` y `VERSION` en la raíz del marco.
+- Los archivos de configuración de git mantienen su nombre: `.gitignore`, `.gitmodules`, `.gitattributes` y `.gitkeep`.
 - Los índices de carpeta se llaman `000-indice.md`.
 
 ## 6. Referencias

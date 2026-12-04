@@ -26,6 +26,7 @@ Por ejemplo:
 
 | Carpeta | Contiene |
 |---|---|
+| agents/ | Marco (submódulo agents/marco/) y documentación del ecosistema (agents/proyecto/) |
 | app/web/ | Aplicaciones web |
 | app/mobile/ | Aplicaciones móviles |
 | app/desktop/ | Aplicaciones de escritorio |
