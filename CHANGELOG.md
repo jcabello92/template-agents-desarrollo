@@ -19,7 +19,7 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
-## Sin publicar
+## 1.6.0
 
 - Plantilla de decisión: nuevo estado `rechazada`, para una propuesta que el humano no aprueba. Se conserva como historia, con el motivo, y no reemplaza a la decisión indicada en `reemplaza`.
 - Flujo 001 (1.7) y perfil implementador (1.5): si el humano rechaza una decisión `propuesta`, se marca como `rechazada` y la ejecución sigue con otra alternativa, o vuelve a planificación si ninguna cabe en el plan. Antes no se indicaba qué hacer, y la bitácora podía quedar bloqueada sin salida.
