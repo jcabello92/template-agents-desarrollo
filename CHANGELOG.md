@@ -19,7 +19,7 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
-## Sin publicar
+## 1.5.0
 
 - README: nueva sección "Cambiar la URL del marco".
   - En el repositorio de la plantilla: cambiar el remoto, subir la rama y los tags, y comprobar que llegaron.
