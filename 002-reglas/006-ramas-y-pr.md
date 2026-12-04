@@ -2,7 +2,7 @@
 tipo: regla
 id: 006
 nombre: ramas-y-pr
-version: 1.5
+version: 1.6
 ---
 
 # Regla 006: Ramas y PR
@@ -19,6 +19,7 @@ repositorios: esta regla define cómo coordinarlos.
 - En el repositorio de un componente, el agente no debe commitear directamente en la rama principal: cada bitácora trabaja en su propia rama.
 - La rama se llama `bitacora/<YYYYMMDD-HHMMSS-tema>`, con el nombre del archivo de la bitácora sin `.md`, y debe partir de la rama principal actualizada del componente, salvo cuando continúa una bitácora cancelada (ver más abajo).
 - Si la bitácora afecta a varios componentes, la rama debe tener el mismo nombre en todos.
+- Si una bitácora se cancela, su PR se cierra sin merge y su rama se borra, ambos con la aprobación del humano, salvo que otra bitácora vaya a continuar el trabajo.
 - Una rama pertenece a una sola bitácora. Si una bitácora nueva continúa el trabajo de otra que se canceló (por ejemplo, al pasar del flujo 002 al 001), crea su propia rama a partir de la anterior. Al cancelar la bitácora anterior, su PR se cierra sin merge, pero su rama se conserva hasta que la nueva bitácora crea la suya a partir de ella; recién entonces se borra, con la aprobación del humano.
 - Al terminar la ejecución, se debe abrir un PR por cada repositorio afectado, con link a la bitácora. Subir la rama y abrir el PR requieren la aprobación del humano (regla 005).
 - El agente no debe hacer el merge de un PR, salvo que el humano se lo pida expresamente para ese PR.
@@ -61,6 +62,7 @@ obligaría a cambiar de rama en cada paso. Por eso:
 | Revisión del PR | Si hay comentarios que requieren cambios, la bitácora vuelve a ejecución y los cambios se commitean en la misma rama | Humano y agente |
 | Cierre | Merge de cada PR en el orden indicado en el plan | Humano, o el agente si el humano se lo pide |
 | Después del merge | Borrar la rama, salvo que el repositorio indique otra cosa | Humano, o el agente con la aprobación del humano (borrar una rama remota es un push, regla 005) |
+| Cancelación | Cerrar el PR sin merge y borrar la rama. Si otra bitácora va a continuar el trabajo, la rama se conserva hasta que esa bitácora crea la suya a partir de ella | Agente, con aprobación del humano |
 
 La rama principal de cada componente está en su documento de arquitectura (sección
 "Ubicación", campo "Rama principal").

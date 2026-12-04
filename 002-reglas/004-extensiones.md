@@ -2,7 +2,7 @@
 tipo: regla
 id: 004
 nombre: extensiones
-version: 1.3
+version: 1.4
 ---
 
 # Regla 004: Extensiones
@@ -68,6 +68,9 @@ dos campos al encabezado:
 extension: agrega            # agrega | reemplaza
 reemplaza: <ruta del elemento del marco>   # solo si extension: reemplaza
 ```
+
+El campo `id` es el código de la extensión (`EXT-NNN`), no el correlativo `NNN` que
+trae la plantilla, porque debe coincidir con el prefijo del archivo (regla 002).
 
 ### Índice
 

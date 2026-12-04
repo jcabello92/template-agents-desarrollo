@@ -2,7 +2,7 @@
 tipo: flujo
 id: 002
 nombre: cambio-menor
-version: 1.5
+version: 1.6
 ---
 
 # Flujo: Cambio menor
@@ -154,7 +154,7 @@ ejecución.
 | Un criterio de aceptación falla | Registrar qué falla y volver a la etapa 2 | Bitácora `en-ejecucion` |
 | La revisión del PR pide cambios | Registrar los comentarios y volver a la etapa 2; los cambios se commitean en la misma rama | Bitácora `en-ejecucion` |
 | El humano no acepta el resultado | Registrar el motivo y volver a la etapa que corresponda | Según la etapa |
-| El humano cancela el trabajo | Registrar el motivo en la bitácora y, con la aprobación del humano, cerrar el PR sin merge si está abierto | Bitácora `cancelada` |
+| El humano cancela el trabajo | Registrar el motivo en la bitácora y, con la aprobación del humano, cerrar el PR sin merge si está abierto y borrar la rama (regla 006) | Bitácora `cancelada` |
 
 ## 10. Referencias
 

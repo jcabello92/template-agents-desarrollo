@@ -2,7 +2,7 @@
 tipo: flujo
 id: 001
 nombre: requerimiento-a-implementacion
-version: 1.3
+version: 1.4
 ---
 
 # Flujo: Requerimiento a implementación
@@ -191,7 +191,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 | Un criterio de aceptación falla | Registrar qué falla y volver a la etapa 4 | Bitácora `en-ejecucion` |
 | La revisión de un PR pide cambios | Registrar los comentarios y volver a la etapa 4; los cambios se commitean en la misma rama | Bitácora `en-ejecucion` |
 | El humano no acepta el resultado | Registrar el motivo y volver a la etapa que corresponda | Según la etapa |
-| El humano cancela el trabajo | Registrar el motivo en la bitácora, cerrar sin merge los PR abiertos (con la aprobación del humano) y preguntar al humano si el requerimiento se volverá a planificar o se descarta | Bitácora `cancelada`; requerimiento `revisado` (se vuelve a planificar) o `descartado` |
+| El humano cancela el trabajo | Registrar el motivo en la bitácora, cerrar sin merge los PR abiertos y borrar las ramas, con la aprobación del humano (regla 006), y preguntar al humano si el requerimiento se volverá a planificar o se descarta | Bitácora `cancelada`; requerimiento `revisado` (se vuelve a planificar) o `descartado` |
 
 ## 10. Referencias
 

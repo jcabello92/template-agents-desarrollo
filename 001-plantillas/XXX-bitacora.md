@@ -106,7 +106,7 @@ indicado en el plan. Estados del PR: sin-pr, abierto, mergeado, cerrado.
 
 | Orden | Componente | Rama | PR | Estado |
 |---|---|---|---|---|
-| 1 | <componente> | `bitacora/<YYYYMMDD-HHMMSS>-<tema>` | <link al PR> | `<estado>` |
+| 1 | <componente> | `bitacora/<YYYYMMDD-HHMMSS-tema>` | <link al PR> | `<estado>` |
 
 ## 9. Bloqueos
 

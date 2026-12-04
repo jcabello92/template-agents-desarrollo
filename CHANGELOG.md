@@ -19,6 +19,15 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Regla 006 (1.6), flujo 001 (1.4) y flujo 002 (1.6): al cancelar una bitácora, en cualquier repositorio, el PR se cierra sin merge y la rama se borra, con la aprobación del humano, salvo que otra bitácora vaya a continuar el trabajo. Antes solo lo indicaba la sección "Proyecto individual". La tabla "Ciclo de una rama" incluye la cancelación.
+- Plantilla de bitácora: la fila de ejemplo de "Ramas y PR" escribe el nombre de la rama como `bitacora/<YYYYMMDD-HHMMSS-tema>`, igual que la regla 006.
+- Regla 004 (1.4): una extensión que usa la plantilla de su tipo lleva como `id` su código `EXT-NNN`, como ya exigía la regla 002.
+- Regla 002 (1.5): los índices `000-indice.md` no llevan `id`, y su `nombre` indica qué indexan, como ya hacen los del esqueleto.
+
 ## 1.5.0
 
 - README: nueva sección "Cambiar la URL del marco".
