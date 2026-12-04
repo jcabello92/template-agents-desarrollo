@@ -17,7 +17,7 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
-## Sin publicar
+## 1.3.0
 
 - Regla 005 (1.6): define los commits del repositorio del ecosistema.
   - La documentación de `agents/proyecto/` usa `docs`, con el tipo de documento como alcance: `requerimiento`, `bitacora`, `decision`, `arquitectura`, `interfaz` o `extension`.
