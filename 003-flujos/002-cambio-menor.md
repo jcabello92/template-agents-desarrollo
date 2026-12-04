@@ -2,7 +2,7 @@
 tipo: flujo
 id: 002
 nombre: cambio-menor
-version: 1.3
+version: 1.4
 ---
 
 # Flujo: Cambio menor
@@ -147,7 +147,7 @@ ejecución.
 |---|---|---|
 | El pedido no cumple las condiciones de cambio menor | Decirlo al humano y proponer el flujo 001. No crear la bitácora | — |
 | Durante la ejecución, una condición de cambio menor deja de cumplirse | Detenerse, registrar en "Bloqueos" qué condición dejó de cumplirse y preguntar al humano si se pasa al flujo 001 o se reduce el alcance | Bitácora `bloqueada` |
-| El humano decide pasar al flujo 001 | Registrar el motivo y lo hecho hasta ahí. El humano escribe el requerimiento, que en "Referencias" enlaza esta bitácora. Si ya hay una rama o un PR, el humano decide si se cierran o los reutiliza la nueva bitácora | Bitácora `cancelada` |
+| El humano decide pasar al flujo 001 | Registrar el motivo y lo hecho hasta ahí. El humano escribe el requerimiento, que en "Referencias" enlaza esta bitácora. Si ya hay una rama, la nueva bitácora crea la suya a partir de ella para conservar lo hecho, y la rama y el PR anteriores se cierran sin merge, con la aprobación del humano (regla 006) | Bitácora `cancelada` |
 | El humano decide reducir el alcance | Rehacer el plan dentro de las condiciones y pedir de nuevo la aprobación | Bitácora `planificada` |
 | Un paso del plan resulta inviable | Registrar el motivo y volver a la etapa 1 para rehacer el plan, dentro de las condiciones de cambio menor | Bitácora `planificada` (con plan nuevo) |
 | Se necesita una respuesta o acción del humano | Registrar en "Bloqueos" qué se necesita y por qué | Bitácora `bloqueada` |

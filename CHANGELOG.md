@@ -19,6 +19,13 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Regla 006 (1.4), sección "Proyecto individual": lo que se registra después del merge (PR `mergeado` y bitácora `finalizada`), o al cerrar sin merge, se commitea en la rama principal, porque la rama de la bitácora ya está integrada.
+- Regla 006 (1.4) y flujo 002 (1.4): una rama pertenece a una sola bitácora. Al pasar del flujo 002 al 001, la nueva bitácora ya no reutiliza la rama anterior: crea la suya a partir de ella, y la rama y el PR anteriores se cierran sin merge, con la aprobación del humano.
+
 ## 1.4.0
 
 - Regla 006 (1.3): nueva sección "Proyecto individual", para cuando documentación y código comparten repositorio.
