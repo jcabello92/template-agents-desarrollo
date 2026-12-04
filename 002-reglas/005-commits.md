@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.5
+version: 1.6
 ---
 
 # Regla 005: Commits
@@ -54,11 +54,33 @@ saber, a partir de los commits, qué tipo de versión corresponde publicar.
 Un paso del plan que toca varios repositorios genera un commit en cada uno, todos con la
 misma línea `Bitácora:`.
 
+### Commits del repositorio del ecosistema
+
+Lo que se commitea en el repositorio del ecosistema es documentación, aunque cambie el
+estado de un trabajo, así que usa el tipo `docs`, con el tipo de documento como alcance.
+La única excepción es la actualización del marco, que es mantenimiento: `chore(marco)`.
+
+| Qué cambia | Tipo y alcance | Ejemplo |
+|---|---|---|
+| Requerimiento | `docs(requerimiento)` | `docs(requerimiento): agrega el requerimiento 003 de login con Google` |
+| Bitácora | `docs(bitacora)` | `docs(bitacora): registra el avance del paso 2 del login con Google` |
+| Decisión | `docs(decision)` | `docs(decision): registra el uso de PostgreSQL` |
+| Componente o índice de arquitectura | `docs(arquitectura)` | `docs(arquitectura): agrega el componente api-pagos` |
+| Interfaz propia o de tercero | `docs(interfaz)` | `docs(interfaz): documenta la versión 2 de la API de pagos` |
+| Extensión o su índice | `docs(extension)` | `docs(extension): agrega el perfil dba` |
+| Puntero del submódulo `agents/marco` | `chore(marco)` | `chore(marco): actualiza el marco a v1.2.1` |
+
+- Si un commit toca varios tipos de documento por un mismo motivo (por ejemplo, la bitácora y la decisión que registra), el alcance es el del documento principal del cambio, normalmente la bitácora.
+- Si el cambio corresponde a una bitácora, lleva la línea `Bitácora:`, igual que los commits de código.
+- `agents/proyecto/` se commitea al menos en cada cambio de estado de un requerimiento o de una bitácora, para que el historial refleje el avance. Subir esos commits requiere la aprobación del humano, como todo push.
+- El repositorio del ecosistema normalmente no publica versiones. Si lo hace, estos commits suben solo el PARCHE, porque son todos `docs` o `chore`.
+
 ### Alcance
 
 Es opcional e indica la parte afectada. En un componente, el módulo o área del código
 (`auth`, `pagos`, `api`). En el marco, el tipo de documento (`regla`, `flujo`, `perfil`,
-`plantilla`, `arquitectura`, `readme`).
+`plantilla`, `arquitectura`, `readme`). En el repositorio del ecosistema, el tipo de
+documento, según la tabla anterior.
 
 ### Cambios que rompen la compatibilidad
 
@@ -115,6 +137,7 @@ publicado no se mueve ni se borra: si la versión tiene un error, se publica otr
 | `feat(api)!: cambia el formato de fechas a ISO 8601` con `BREAKING CHANGE` en el cuerpo | Un cambio que rompe compatibilidad sin `!` |
 | Un commit por paso del plan | Un solo commit con todos los pasos de la bitácora |
 | Tag anotado `v1.2.0` sobre el commit que actualiza `VERSION` a `1.2.0` | Tag liviano (`git tag v1.2.0`, sin `-a`), sin mensaje ni autor |
+| `docs(bitacora): marca en verificación el login con Google` en el repositorio del ecosistema | `feat(bitacora): …` para un cambio de documentación del ecosistema |
 
 ## 5. Excepciones
 

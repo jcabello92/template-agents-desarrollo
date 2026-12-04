@@ -17,6 +17,14 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+- Regla 005 (1.6): define los commits del repositorio del ecosistema.
+  - La documentación de `agents/proyecto/` usa `docs`, con el tipo de documento como alcance: `requerimiento`, `bitacora`, `decision`, `arquitectura`, `interfaz` o `extension`.
+  - La actualización del submódulo del marco usa `chore(marco)`.
+  - `agents/proyecto/` se commitea al menos en cada cambio de estado de un requerimiento o de una bitácora.
+- README: la actualización del marco indica el mensaje del commit.
+
 ## 1.2.1
 
 Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
