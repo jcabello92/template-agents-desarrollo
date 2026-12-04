@@ -17,6 +17,18 @@ Al actualizar un ecosistema, revisa las entradas posteriores a la versión que t
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Regla 002 (1.4) y regla 004 (1.3): la regla general de correlativos (el mayor de la carpeta más uno) excluye las carpetas de tipos nuevos en `006-extensiones/`, que se numeran desde `101`. Además, el correlativo `EXT-NNN` es único para todo `006-extensiones/`, no para cada subcarpeta.
+- Flujo 002 (1.3): el checklist de cierre incluye que la rama y el PR estén registrados, como la plantilla de bitácora.
+- Perfil implementador (1.4): lee lo enlazado en la bitácora y en su origen, que en el flujo 002 no es un requerimiento.
+
+Al actualizar, si el ecosistema tiene extensiones con el mismo `EXT-NNN` en distintas
+subcarpetas, renumera las repetidas con el siguiente número libre y actualiza el índice y
+los links.
+
 ## 1.3.1
 
 Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.

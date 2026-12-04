@@ -2,7 +2,7 @@
 tipo: regla
 id: 004
 nombre: extensiones
-version: 1.2
+version: 1.3
 ---
 
 # Regla 004: Extensiones
@@ -48,6 +48,9 @@ proyecto/006-extensiones/
 
 Las carpetas de tipos nuevos se numeran desde `101` (`101-`, `102-`…), para no chocar
 con las carpetas que tiene o pueda agregar el marco (por ejemplo, `005-proyecto-inicial/`).
+
+El código `EXT-NNN` de cada extensión es único en todo `006-extensiones/`, aunque las
+extensiones estén en subcarpetas distintas (ver la regla 002).
 
 ### Qué plantilla usar
 

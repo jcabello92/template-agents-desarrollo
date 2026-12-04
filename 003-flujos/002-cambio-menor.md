@@ -2,7 +2,7 @@
 tipo: flujo
 id: 002
 nombre: cambio-menor
-version: 1.2
+version: 1.3
 ---
 
 # Flujo: Cambio menor
@@ -125,7 +125,7 @@ iniciar una sesión los encuentre igual.
   1. Marcar la bitácora como `en-verificacion`.
   2. Ejecutar las pruebas que correspondan sobre la rama, y revisar el resultado de la integración continua del PR si existe.
   3. Revisar cada criterio de aceptación y registrar si se cumple, con su evidencia. Si alguno falla, registrar qué falla y volver a la etapa 2.
-  4. Revisar el checklist de consistencia: confirmar que no se tocaron interfaces, arquitectura ni decisiones, y que la documentación del producto exigida está actualizada.
+  4. Revisar el checklist de consistencia: confirmar que no se tocaron interfaces, arquitectura ni decisiones, que la documentación del producto exigida está actualizada, y que la rama y el PR están registrados en "Ramas y PR".
   5. Escribir el resumen final y presentar el resultado al humano, con el PR a mergear.
   6. Con la aceptación del humano, mergear el PR: lo mergea el humano, o el agente si el humano se lo pide expresamente (regla 006). Registrar el merge en "Ramas y PR".
   7. Con el PR mergeado (o la rama mergeada localmente, en un repositorio sin remoto), o con la indicación del humano de cerrar igual, marcar la bitácora como `finalizada`.

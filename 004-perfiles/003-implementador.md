@@ -2,7 +2,7 @@
 tipo: perfil
 id: 003
 nombre: implementador
-version: 1.3
+version: 1.4
 ---
 
 # Perfil 003: Implementador
@@ -39,7 +39,7 @@ trabajo pueda retomarse en cualquier momento, por otra sesión o por otro agente
 
 - La bitácora completa, empezando por el "Punto de retoma".
 - El origen de la bitácora: el requerimiento (flujo 001) o el pedido transcrito en "Origen" (flujo 002).
-- Los componentes, decisiones e interfaces enlazados en la bitácora y en el requerimiento.
+- Los componentes, decisiones e interfaces enlazados en la bitácora y en su origen.
 - El código afectado, en el repositorio de cada componente.
 
 ## 6. Escribe

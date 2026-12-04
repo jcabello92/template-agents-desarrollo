@@ -2,7 +2,7 @@
 tipo: regla
 id: 002
 nombre: nombres-de-archivos
-version: 1.3
+version: 1.4
 ---
 
 # Regla 002: Nombres de archivos
@@ -43,6 +43,12 @@ cualquier sistema operativo, y que el nombre indique de qué tipo es cada docume
 
 - Tres dígitos, con ceros a la izquierda: `001`, `002`, … `999`.
 - El siguiente correlativo es el mayor existente en esa carpeta más uno. No se reutilizan números de archivos eliminados.
+- Excepción en `proyecto/006-extensiones/`: las carpetas `001` a `004` replican las del marco, y las carpetas de tipos nuevos se numeran desde `101` (la primera es `101`, y después el mayor existente desde `101` más uno), según la regla 004.
+
+### Correlativo `EXT-NNN`
+
+- Es único para todo `proyecto/006-extensiones/`, no para cada subcarpeta: el siguiente es el mayor `EXT-NNN` existente en cualquiera de sus subcarpetas, más uno. Así, cada extensión tiene un código que no se repite en el índice.
+- Tres dígitos, con ceros a la izquierda, y no se reutilizan números de extensiones eliminadas.
 
 ### Timestamp `YYYYMMDD-HHMMSS`
 
