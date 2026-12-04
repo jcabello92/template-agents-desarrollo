@@ -209,7 +209,7 @@ principal, para no recibir cambios que todavía no se publicaron.
 5. Haz commit en el repositorio del ecosistema: así queda fijada la nueva versión del
    marco. El mensaje sigue la regla 005: `chore(marco): actualiza el marco a vX.Y.Z`.
 
-Los cambios de una versión nueva en `005-proyecto-inicial/` no llegan solos a
+Los cambios de una versión nueva en `agents/marco/005-proyecto-inicial/` no llegan solos a
 `agents/proyecto/`: si hace falta aplicarlos, el CHANGELOG lo indica.
 
 ## Cambiar la URL del marco

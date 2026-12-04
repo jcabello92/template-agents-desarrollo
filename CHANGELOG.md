@@ -19,6 +19,14 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- Regla 002 (1.6): la excepción de rutas relativas a la raíz del ecosistema queda para `AGENTS.md`, `README.md` y los archivos de entrada. En `CHANGELOG.md`, los elementos del marco se nombran por su ruta dentro del marco, como ya se hacía.
+- README: en "Actualizar el marco", la carpeta del esqueleto se escribe `agents/marco/005-proyecto-inicial/`, según la regla 002.
+- Flujo 001 (1.5): al cancelar, primero se pregunta si el requerimiento se vuelve a planificar, y las ramas se conservan si la nueva bitácora va a continuar el trabajo, como indica la regla 006. Antes se borraban antes de preguntar.
+
 ## 1.5.1
 
 Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
