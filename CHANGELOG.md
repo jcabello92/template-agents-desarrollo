@@ -19,7 +19,7 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
-## Sin publicar
+## 1.4.0
 
 - Regla 006 (1.3): nueva sección "Proyecto individual", para cuando documentación y código comparten repositorio.
   - Todo lo anterior a la ejecución, incluida la bitácora recién creada, se commitea en la rama principal.
