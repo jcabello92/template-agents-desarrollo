@@ -8,8 +8,9 @@ estado: pendiente
 # Requerimiento <NNN>: <Nombre legible del requerimiento>
 
 <!--
-Plantilla de requerimiento. Lo escribe el humano (secciones 1 a 6). El agente completa
-las secciones 7 a 9 durante el flujo.
+Plantilla de requerimiento. Lo escribe el humano (secciones 1 a 6), o el agente a partir
+de lo que el humano dicta en el chat, con su confirmación (captura asistida, flujo 001).
+El agente completa las secciones 7 a 9 durante el flujo.
 - Nombre del archivo: <NNN>-<nombre-del-requerimiento>.md (correlativo de 3 dígitos).
 - Estados válidos: ver marco/003-flujos/001-requerimiento-a-implementacion.md, sección 5.
 - Reemplaza todo lo que esté entre < >.

@@ -2,28 +2,28 @@
 tipo: flujo
 id: 001
 nombre: requerimiento-a-implementacion
-version: 1.8
+version: 1.9
 ---
 
 # Flujo: Requerimiento a implementación
 
 ## 1. Propósito
 
-Llevar un requerimiento escrito por el humano hasta su implementación verificada.
+Llevar un requerimiento del humano, escrito por él o dictado al agente, hasta su implementación verificada.
 Cada paso queda documentado de forma que cualquier sesión o agente pueda retomar el
 trabajo en el punto exacto donde quedó.
 
 ## 2. Cuándo aplica
 
-- **Se inicia cuando:** existe un requerimiento en estado `pendiente` en `proyecto/003-requerimientos/`.
-- **No aplica cuando:** la tarea no nace de un requerimiento. Si es un cambio pequeño y acotado pedido directamente por el humano, corresponde el [flujo 002](002-cambio-menor.md); en otros casos (por ejemplo, un procedimiento operativo), otro flujo.
+- **Se inicia cuando:** existe un requerimiento en estado `pendiente` en `proyecto/003-requerimientos/`, o el humano describe en el chat algo nuevo que necesita y que no es un cambio menor (captura asistida, etapa 1).
+- **No aplica cuando:** el pedido no es algo que haya que construir o cambiar con un requerimiento. Si es un cambio pequeño y acotado pedido directamente por el humano, corresponde el [flujo 002](002-cambio-menor.md); en otros casos (por ejemplo, un procedimiento operativo), otro flujo.
 
 ## 3. Participantes
 
 | Participante | Perfil | Responsabilidad en este flujo |
 |---|---|---|
-| Humano | — | Escribe el requerimiento, responde observaciones, aprueba el plan, aprueba que se suban las ramas y se abran los PR, acepta el resultado y mergea los PR (o le pide al agente que lo haga) |
-| Agente | `analista` | Revisa el requerimiento y detecta ambigüedades |
+| Humano | — | Escribe el requerimiento, o lo dicta y confirma el borrador; responde observaciones, aprueba el plan, aprueba que se suban las ramas y se abran los PR, acepta el resultado y mergea los PR (o le pide al agente que lo haga) |
+| Agente | `analista` | Redacta el requerimiento que dicta el humano (captura asistida), lo revisa y detecta ambigüedades |
 | Agente | `planificador` | Crea la bitácora con el plan y los criterios de aceptación |
 | Agente | `implementador` | Ejecuta el plan y registra avances |
 | Agente | `verificador` | Comprueba el resultado contra los criterios de aceptación |
@@ -34,7 +34,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 
 | Artefacto | Ubicación | Plantilla | Lo crea / lo modifica |
 |---|---|---|---|
-| Requerimiento | `proyecto/003-requerimientos/` | `XXX-requerimiento.md` | Lo crea el humano. El agente lo modifica (estado, observaciones) |
+| Requerimiento | `proyecto/003-requerimientos/` | `XXX-requerimiento.md` | Lo crea el humano, o el agente a partir de lo que dicta el humano y con su confirmación. El agente lo modifica (estado, observaciones) |
 | Bitácora | `proyecto/004-bitacoras/` | `XXX-bitacora.md` | Lo crea y lo modifica el agente |
 | Decisión | `proyecto/002-decisiones/` | `XXX-decision.md` | Lo crea el agente cuando toma una decisión relevante |
 | Interfaz | `proyecto/005-interfaces/001-propias/` o `002-terceros/` | `XXX-interfaz-propia.md` / `XXX-interfaz-tercero.md` | Lo crea o modifica el agente cuando cambia un contrato |
@@ -46,7 +46,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 
 | Estado | Significado | Siguiente estado posible |
 |---|---|---|
-| `pendiente` | Escrito por el humano, aún no revisado | `observado`, `revisado` |
+| `pendiente` | Escrito o confirmado por el humano, aún no revisado | `observado`, `revisado` |
 | `observado` | Tiene dudas o ambigüedades que el humano debe responder | `pendiente` (tras responder) |
 | `revisado` | Está claro y listo para planificar; aún no tiene bitácora | `planificado` |
 | `planificado` | Ya tiene bitácora; su avance se sigue en ella | `revisado` (si la bitácora se cancela y se vuelve a planificar), `descartado` |
@@ -67,7 +67,7 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 
 | # | Etapa | Perfil | Estado resultante | Punto de control humano |
 |---|---|---|---|---|
-| 1 | Captura | Humano | Requerimiento `pendiente` | — |
+| 1 | Captura | Humano, o `analista` (captura asistida) | Requerimiento `pendiente` | Sí, en la captura asistida: confirmar el borrador |
 | 2 | Revisión | `analista` | Requerimiento `observado` o `revisado` | Sí, si queda `observado` |
 | 3 | Planificación | `planificador` | Requerimiento `planificado` y bitácora `planificada` | Sí: aprobar el plan |
 | 4 | Ejecución | `implementador` | Bitácora `en-ejecucion` | Sí: aprobar que se suban las ramas y se abran los PR |
@@ -79,14 +79,23 @@ Un mismo agente puede asumir varios perfiles, uno por etapa.
 ### Etapa 1: Captura
 
 - **Objetivo:** dejar por escrito qué se necesita.
-- **Perfil:** humano.
+- **Perfil:** humano, o `analista` en la captura asistida.
 - **Entrada:** una necesidad.
-- **Pasos:**
-  1. Crear el requerimiento a partir de la plantilla `XXX-requerimiento.md`.
-  2. Dejarlo con estado `pendiente`.
+- **Pasos:** el requerimiento se captura de una de estas dos formas.
+  - **El humano lo escribe:**
+    1. Crear el requerimiento a partir de la plantilla `XXX-requerimiento.md`, con el siguiente correlativo (regla 002).
+    2. Dejarlo con estado `pendiente`.
+  - **Captura asistida** (el humano describe en el chat lo que necesita):
+    1. Revisar los requerimientos de `proyecto/003-requerimientos/`, para no duplicar uno que ya exista. Si hay uno parecido, preguntar al humano si es el mismo.
+    2. Redactar las secciones 1 a 6 de la plantilla a partir de lo que dijo el humano, con sus palabras en lo posible. No completar con supuestos: si falta algo para el "Resultado esperado" o el alcance, preguntarlo antes de seguir.
+    3. Mostrar el borrador al humano y aplicar sus correcciones.
+    4. Con la confirmación del humano, crear el archivo con estado `pendiente` y commitearlo (regla 005).
 - **Documenta:** el requerimiento.
 - **Salida:** requerimiento `pendiente`.
-- **Punto de control humano:** ninguno; la etapa la ejecuta el humano.
+- **Punto de control humano:** en la captura asistida, el humano confirma el borrador antes de que se guarde. Si lo escribe el humano, ninguno.
+
+La captura asistida no reemplaza la revisión: el requerimiento confirmado pasa igual por la
+etapa 2, que lo lee como quedó escrito.
 
 ### Etapa 2: Revisión
 

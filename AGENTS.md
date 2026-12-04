@@ -34,7 +34,7 @@ Antes de cualquier tarea, en este orden:
 
    Los requerimientos `planificado` no se listan: su avance se sigue en su bitácora.
    Presentar el resumen al humano y preguntar con qué continuar antes de empezar algo nuevo.
-5. **Identificar el flujo** que corresponde a la tarea (ver "Flujos") y asumir el perfil de la etapa en que se está.
+5. **Identificar qué pide el humano** (ver "Pedidos del humano") y, si corresponde un flujo, asumir el perfil de la etapa en que se está.
 
 Para buscar el estado sin abrir cada archivo (cada resultado muestra el archivo y su estado):
 
@@ -59,6 +59,7 @@ agents/
   marco/                     Submódulo, genérico entre ecosistemas. No se modifica desde un ecosistema.
     AGENTS.md                Este archivo.
     README.md                Instalación, actualización y cambio de URL del marco.
+    GUIA.md                  Cómo se usa el marco día a día: qué pedirle al agente en cada momento.
     CHANGELOG.md             Cambios de cada versión del marco y sus notas "Al actualizar".
     VERSION                  Versión del marco que usa el ecosistema.
     001-plantillas/          Plantilla de cada tipo de documento.
@@ -86,23 +87,39 @@ documento de arquitectura. El repositorio del ecosistema ignora esas carpetas.
 Los cambios de `agents/proyecto/` se commitean en el repositorio del ecosistema, y los de
 código en el repositorio de su componente (ver la regla 005).
 
+## Pedidos del humano
+
+Antes de actuar, identificar qué tipo de pedido es:
+
+| Pedido | Ejemplo | Qué hace el agente |
+|---|---|---|
+| Consultar el trabajo pendiente | "¿Qué hay pendiente?" | Buscar el trabajo pendiente como en el paso 4 de "Al iniciar cada sesión", presentarlo y preguntar con qué seguir |
+| Algo nuevo que construir o cambiar, que no es un cambio menor | "Quiero que los usuarios puedan iniciar sesión con Google" | Captura asistida del flujo 001 (etapa 1): redactar el requerimiento, mostrar el borrador y guardarlo con la confirmación del humano. No se implementa directamente desde el chat |
+| Un cambio pequeño y acotado | "Corrige el texto del botón, hazlo directamente" | Flujo 002, si cumple todas las condiciones de cambio menor; si no, proponer el flujo 001 |
+| Continuar un trabajo | "Revisa el requerimiento 003", "Aprobado, ejecuta", "Continúa con la bitácora de login" | Retomar ese requerimiento o bitácora en la etapa en que está, según su estado y el campo `flujo:` |
+| Una consulta que no cambia nada | "¿Cómo funciona el login?", "¿Qué componentes usan Redis?" | Responder, sin flujo ni bitácora |
+| Cancelar un trabajo | "Cancela la bitácora de login" | Seguir la excepción de cancelación del flujo de esa bitácora |
+
+Si no está claro si es un cambio menor, se trata como flujo 001 (ver "Flujos"). Si el
+pedido no encaja en ninguna fila, decirlo y preguntar al humano.
+
 ## Flujos
 
 | Flujo | Cuándo se usa |
 |---|---|
-| [001: Requerimiento a implementación](003-flujos/001-requerimiento-a-implementacion.md) | Hay un requerimiento en `agents/proyecto/003-requerimientos/` por implementar |
+| [001: Requerimiento a implementación](003-flujos/001-requerimiento-a-implementacion.md) | Hay un requerimiento en `agents/proyecto/003-requerimientos/` por implementar, o el humano pide registrar algo nuevo (captura asistida) |
 | [002: Cambio menor](003-flujos/002-cambio-menor.md) | El humano pide directamente un cambio pequeño y acotado que cumple todas las condiciones de cambio menor del flujo |
 
 Ante la duda entre los dos, se usa el flujo 001.
 
-Si la tarea no corresponde a ningún flujo, decirlo y preguntar al humano cómo proceder.
+Si una tarea que construye o cambia algo no corresponde a ningún flujo, decirlo y preguntar al humano cómo proceder.
 No inventar un flujo.
 
 ## Perfiles
 
 | Perfil | Etapa del flujo 001 | Etapa del flujo 002 |
 |---|---|---|
-| [Analista](004-perfiles/001-analista.md) | 2. Revisión | — |
+| [Analista](004-perfiles/001-analista.md) | 1. Captura (asistida) y 2. Revisión | — |
 | [Planificador](004-perfiles/002-planificador.md) | 3. Planificación | 1. Registro |
 | [Implementador](004-perfiles/003-implementador.md) | 4. Ejecución | 2. Ejecución |
 | [Verificador](004-perfiles/004-verificador.md) | 5. Verificación y 6. Cierre | 3. Verificación y cierre |

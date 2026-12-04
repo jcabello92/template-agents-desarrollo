@@ -17,6 +17,7 @@ Este repositorio es el **marco**: lo genérico entre ecosistemas.
 ```
 AGENTS.md              Punto de entrada para los agentes: qué leer y en qué orden.
 README.md              Este archivo.
+GUIA.md                Cómo se usa el marco día a día: qué pedirle al agente.
 CHANGELOG.md           Cambios de cada versión del marco.
 VERSION                Versión vigente del marco.
 001-plantillas/        Plantilla de cada tipo de documento.
@@ -150,9 +151,12 @@ herramientas no verán el `AGENTS.md` de la raíz.
 
 ## Uso
 
-El ciclo normal es el del [flujo 001](003-flujos/001-requerimiento-a-implementacion.md):
+La [guía de uso](GUIA.md) explica paso a paso qué pedirle al agente en cada momento.
+En resumen, el ciclo normal es el del [flujo 001](003-flujos/001-requerimiento-a-implementacion.md):
 
-1. Escribe un requerimiento en `agents/proyecto/003-requerimientos/`, a partir de la
+1. Pídele al agente en el chat lo que necesitas: redacta el requerimiento, te muestra el
+   borrador y lo guarda con tu confirmación. También puedes escribirlo tú en
+   `agents/proyecto/003-requerimientos/`, a partir de la
    [plantilla de requerimiento](001-plantillas/XXX-requerimiento.md), con estado `pendiente`.
 2. Pídele al agente que lo revise. Identifica los componentes afectados y, si tiene
    dudas, las deja en el requerimiento para que las respondas.

@@ -2,7 +2,7 @@
 tipo: regla
 id: 005
 nombre: commits
-version: 1.8
+version: 1.9
 ---
 
 # Regla 005: Commits
@@ -80,7 +80,7 @@ La única excepción son los cambios del submódulo del marco (su versión o su 
 
 Es opcional e indica la parte afectada. En un componente, el módulo o área del código
 (`auth`, `pagos`, `api`). En el marco, el tipo de documento (`regla`, `flujo`, `perfil`,
-`plantilla`, `proyecto-inicial`, `readme`, `changelog`). En el repositorio del ecosistema, el tipo de
+`plantilla`, `proyecto-inicial`, `readme`, `guia`, `changelog`). En el repositorio del ecosistema, el tipo de
 documento, según la tabla anterior.
 
 ### Cambios que rompen la compatibilidad

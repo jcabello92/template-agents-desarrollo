@@ -19,6 +19,12 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+- `GUIA.md`: nueva guía de uso para la persona que trabaja con el marco: qué pedirle al agente en cada momento, cómo escribir o dictar un requerimiento, cómo retomar el trabajo y qué te pregunta siempre el agente. El README la enlaza y la regla 002 (1.8) la suma a los nombres de la raíz del marco. La regla 005 (1.9) agrega el alcance `guia`.
+- Flujo 001 (1.9) y perfil analista (1.1): captura asistida. El humano puede describir en el chat lo que necesita; el analista redacta el requerimiento con la plantilla, pregunta lo que falta, muestra el borrador y lo guarda como `pendiente` solo con la confirmación del humano. Después pasa igual por la revisión. La plantilla de requerimiento lo menciona.
+- `AGENTS.md`: nueva sección "Pedidos del humano", que indica qué hacer según el tipo de pedido: consultar lo pendiente, registrar algo nuevo, un cambio menor, continuar o cancelar un trabajo, o una consulta que no cambia nada, que se responde sin flujo ni bitácora.
+
 ## 1.6.1
 
 Correcciones de inconsistencias en la documentación.
