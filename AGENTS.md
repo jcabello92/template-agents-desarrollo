@@ -99,6 +99,7 @@ Antes de actuar, identificar qué tipo de pedido es:
 | Continuar un trabajo | "Revisa el requerimiento 003", "Aprobado, ejecuta", "Continúa con la bitácora de login" | Retomar ese requerimiento o bitácora en la etapa en que está, según su estado y el campo `flujo:` |
 | Una consulta que no cambia nada | "¿Cómo funciona el login?", "¿Qué componentes usan Redis?" | Responder, sin flujo ni bitácora |
 | Cancelar un trabajo | "Cancela la bitácora de login" | Seguir la excepción de cancelación del flujo de esa bitácora |
+| Mantener el marco | "Actualiza el marco a la última versión", "Cambia la URL del marco" | Seguir las secciones "Actualizar el marco" o "Cambiar la URL del marco" de `agents/marco/README.md`. Cambiar el tag o la URL del submódulo no es modificar el marco: se commitea en el repositorio del ecosistema como `chore(marco)` (regla 005), y el push requiere la aprobación del humano |
 
 Si no está claro si es un cambio menor, se trata como flujo 001 (ver "Flujos"). Si el
 pedido no encaja en ninguna fila, decirlo y preguntar al humano.

@@ -19,6 +19,13 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación, sin cambios de comportamiento.
+
+- README, "Cambiar la URL del marco": el remoto local se cambia siempre, aunque el repositorio se haya importado con un mirror. Al mover el repositorio, se reemplaza la URL oficial en las tres partes de la instalación y se publica una versión.
+- `AGENTS.md`: la tabla "Pedidos del humano" incluye mantener el marco (actualizar su versión o su URL), que sigue el README y no cuenta como modificar el marco.
+
 ## 1.8.0
 
 - README: nueva "Instalación asistida". Un pedido listo para pegarle al agente en la raíz del ecosistema: agrega el marco como submódulo, copia el esqueleto, crea los archivos de entrada sin sobrescribir los que existan, propone el `.gitignore` y la arquitectura, hace commit sin push y deja al agente rigiéndose por `agents/marco/AGENTS.md`. La instalación de siempre pasa a llamarse "Instalación manual".

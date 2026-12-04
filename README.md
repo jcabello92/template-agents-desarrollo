@@ -272,10 +272,15 @@ actualizar la URL en el repositorio de la plantilla y en cada ecosistema que lo 
 
 1. Crea el repositorio en el destino nuevo, vacío. Si el servidor ofrece importar o
    hacer un mirror desde el anterior, también sirve: copia las ramas y los tags.
-2. Si no lo importaste, cambia el remoto y sube todo, incluidos los tags:
+2. Cambia el remoto de tu copia local, lo hayas importado o no:
 
    ```bash
    git remote set-url origin <url-nueva>
+   ```
+
+   Si no lo importaste, sube todo, incluidos los tags:
+
+   ```bash
    git push -u origin main --follow-tags
    ```
 
@@ -284,6 +289,11 @@ actualizar la URL en el repositorio de la plantilla y en cada ecosistema que lo 
    ```bash
    git ls-remote --tags origin
    ```
+
+4. Reemplaza la URL oficial en este README: en la sección "Instalación", en el pedido de
+   la instalación asistida y en el comando `git submodule add` de la instalación manual.
+5. Publica una versión con ese cambio (regla 005), para que los ecosistemas nuevos se
+   instalen desde la URL nueva.
 
 ### En cada ecosistema
 
