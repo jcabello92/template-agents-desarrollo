@@ -2,7 +2,7 @@
 tipo: regla
 id: 006
 nombre: ramas-y-pr
-version: 1.8
+version: 1.9
 ---
 
 # Regla 006: Ramas y PR
@@ -46,9 +46,9 @@ principal del repositorio del ecosistema antes de que el código se integre. Si 
 bitácora se cancela y ninguna otra va a continuar el trabajo, describen algo que no
 existe. Por eso, con la aprobación del humano, el agente:
 
-- Revierte en `proyecto/005-interfaces/` y `proyecto/001-arquitectura/` los cambios que hizo la bitácora, por ejemplo con `git revert` de sus commits o editando los documentos, y lo commitea con la línea `Bitácora:` de la bitácora cancelada.
-- Marca como `obsoleta` cada decisión que registró la bitácora, con el motivo en su historial.
-- Registra en la bitácora cancelada qué revirtió y qué decisiones marcó.
+- Revierte en `proyecto/005-interfaces/` y `proyecto/001-arquitectura/` los cambios que hizo la bitácora, editando los documentos para devolverlos a su estado anterior, y agrega en el "Historial de cambios" de cada uno una entrada que diga que se revirtió, con link a la bitácora cancelada. Un documento que la bitácora creó no se borra: pasa a `retirada` (interfaz) o `retirado` (componente), y el índice de arquitectura refleja ese estado. No se usa `git revert`, porque un commit puede incluir también la bitácora (regla 005) y porque borraría las entradas del historial.
+- Marca como `obsoleta` cada decisión que registró la bitácora, con el motivo en su historial, salvo las que el humano indique conservar porque siguen siendo válidas. Si una decisión marcada como `obsoleta` reemplazaba a otra, la anterior vuelve a `aceptada`, con `reemplazada-por: ninguna` y una nota en su historial.
+- Commitea esos cambios con la línea `Bitácora:` de la bitácora cancelada, y registra en ella qué revirtió y qué decisiones marcó o conservó.
 
 Si otra bitácora va a continuar el trabajo, esos documentos se conservan y la bitácora
 nueva los toma como punto de partida.

@@ -19,6 +19,13 @@ existentes: es obligatoria en los cambios MAYOR y recomendada en los demás.
 Los cambios que todavía no forman parte de una versión publicada se registran en la
 sección "Sin publicar". Al publicar, esa sección pasa a llevar el número de la versión.
 
+## Sin publicar
+
+Correcciones de inconsistencias en la documentación.
+
+- Regla 006 (1.9), "Documentación de una bitácora cancelada": las interfaces y la arquitectura se revierten editando los documentos y dejando una entrada en su "Historial de cambios", no con `git revert`, que podía deshacer también avances de la bitácora y borraba el historial. Un documento creado por la bitácora pasa a `retirada` o `retirado` en vez de borrarse.
+- Regla 006 (1.9): si una decisión marcada como `obsoleta` reemplazaba a otra, la anterior vuelve a `aceptada`. El humano puede indicar conservar las decisiones que siguen siendo válidas.
+
 ## 1.5.5
 
 Correcciones de inconsistencias en la documentación.
